@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAKZZ // SPIDER DASHBOARD</title>
+<title>ZAKZZ</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap');
 
@@ -896,6 +896,22 @@
           <span>FAKE FPS: <strong id="fake-fps-value" style="color:#ff5c8a;">OFF</strong></span>
           <button id="fake-fps-btn" class="btn-mini off" onclick="toggleFakeFPS()">OFF</button>
         </div>
+        <div class="fps-adjust" style="flex-basis:100%; display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <span>POSISI &amp; UKURAN FPS</span>
+          <button class="btn-mini" onclick="moveFPS(0,-10)">▲ NAIK</button>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-mini" onclick="moveFPS(-10,0)">◀ KIRI</button>
+            <button class="btn-mini" onclick="resetFPS()">RESET</button>
+            <button class="btn-mini" onclick="moveFPS(10,0)">KANAN ▶</button>
+          </div>
+          <button class="btn-mini" onclick="moveFPS(0,10)">▼ TURUN</button>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="btn-mini" onclick="sizeFPS(-10)">− KECIL</button>
+            <strong id="fps-adjust-info">100%</strong>
+            <button class="btn-mini" onclick="sizeFPS(10)">+ BESAR</button>
+          </div>
+          <small id="fps-adjust-pos">X: 0 | Y: 0</small>
+        </div>
         </div>
         <div class="boost-grid" id="modes-container"></div>
 
@@ -1061,6 +1077,34 @@
   }
   setInterval(updateClock, 1000);
   updateClock();
+/* ===== POSISI & UKURAN FPS ===== */
+const fpsBox = { x: 0, y: 0, size: 100 };
+
+function applyFPSBox() {
+  document.getElementById('fps-adjust-info').innerText = fpsBox.size + '%';
+  document.getElementById('fps-adjust-pos').innerText = 'X: ' + fpsBox.x + ' | Y: ' + fpsBox.y;
+  const b = window.GGMPFPS;
+  if (!b || !b.setPosition || !b.setScale) {
+    showToast('APK belum mendukung atur posisi/ukuran FPS');
+    return;
+  }
+  b.setPosition(fpsBox.x, fpsBox.y);
+  b.setScale(fpsBox.size);
+}
+function moveFPS(dx, dy) {
+  fpsBox.x = Math.max(0, fpsBox.x + dx);
+  fpsBox.y = Math.max(0, fpsBox.y + dy);
+  applyFPSBox();
+}
+function sizeFPS(d) {
+  fpsBox.size = Math.min(200, Math.max(50, fpsBox.size + d));
+  applyFPSBox();
+}
+function resetFPS() {
+  Object.assign(fpsBox, { x: 0, y: 0, size: 100 });
+  applyFPSBox();
+}
+
 /* ================= 4. FPS NATIVE BRIDGE ================= */
 let fpsEnabled = false;
 let fakeFpsEnabled = false;
