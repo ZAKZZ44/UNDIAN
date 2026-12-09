@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAKZZ // SPIDER DASHBOARD</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap');
+
+  :root {
+    --primary: #ff2a4d;
+    --secondary: #8b0f24;
+    --accent: #ffd1d9;
+    --bg-dark: #0a0307;
+    --panel-bg: rgba(28, 8, 16, 0.85);
+    --border-glow: rgba(255, 42, 77, 0.45);
+    --text-main: #e6f4ff;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Rajdhani', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* Galaxy & FX Canvas */
+  #galaxy-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* 3D Loader Screen */
+  #loader-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #2a0812 0%, #010206 100%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    perspective: 900px;
+    transition: opacity 0.6s ease;
+  }
+
+  .cube-wrapper {
+    width: 100px;
+    height: 100px;
+    transform-style: preserve-3d;
+    animation: spin3d 3s infinite linear;
+    margin-bottom: 35px;
+  }
+
+  .cube-face {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 2px solid var(--primary);
+    background: rgba(255, 42, 77, 0.15);
+    box-shadow: 0 0 25px var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: #fff;
+  }
+
+  .front  { transform: translateZ(50px); }
+  .back   { transform: rotateY(180deg) translateZ(50px); }
+  .right  { transform: rotateY(90deg) translateZ(50px); }
+  .left   { transform: rotateY(-90deg) translateZ(50px); }
+  .top    { transform: rotateX(90deg) translateZ(50px); }
+  .bottom { transform: rotateX(-90deg) translateZ(50px); }
+
+  @keyframes spin3d {
+    0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+  }
+
+  .loader-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 6px;
+    text-shadow: 0 0 15px var(--primary);
+    margin-bottom: 15px;
+  }
+
+  .progress-box {
+    width: 340px;
+    height: 16px;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 2px;
+    background: rgba(0,0,0,0.6);
+    box-shadow: 0 0 20px rgba(255, 42, 77, 0.4);
+  }
+
+  #progress-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--secondary), var(--primary), var(--accent));
+    border-radius: 6px;
+    transform-origin: left; transform: scaleX(0); will-change: transform;
+  }
+
+  #progress-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.4rem;
+    margin-top: 10px;
+    color: var(--accent);
+  }
+
+  /* Main Layout */
+  #app-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  /* Left Sidebar Menu */
+  .sidebar {
+    width: 270px;
+    min-width: 270px;
+    background: linear-gradient(180deg, rgba(24, 5, 12, 0.94) 0%, rgba(14, 3, 8, 0.96) 100%);
+    border-right: 1px solid var(--border-glow);
+    box-shadow: 5px 0 30px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    padding: 18px 14px;
+    z-index: 10;
+    overflow-y: auto;
+  }
+
+  .brand-box {
+    text-align: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-glow);
+    margin-bottom: 14px;
+  }
+
+  .glitch-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: #fff;
+    position: relative;
+    letter-spacing: 4px;
+    text-shadow: 0 0 12px var(--primary);
+    animation: glitchAnim 2.5s infinite;
+  }
+
+  @keyframes glitchAnim {
+    0%, 90%, 100% { transform: translate(0); }
+    92% { transform: translate(-3px, 1px); }
+    94% { transform: translate(3px, -2px); }
+    96% { transform: translate(-2px, -1px); }
+  }
+
+  .sub-brand {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--primary);
+    letter-spacing: 2px;
+    margin-top: 2px;
+  }
+
+  /* Ular Floating Emblem */
+  .spider-badge {
+    margin: 10px auto 4px;
+    padding: 8px;
+    border-radius: 10px;
+    background: rgba(255, 42, 77, 0.08);
+    border: 1px solid rgba(255, 42, 77, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: floatY 3.5s ease-in-out infinite;
+  }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .spider-letter {
+    font-family: 'Times New Roman', serif;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fff;
+    background: #000;
+    border: 1px solid var(--primary);
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    box-shadow: 0 0 12px var(--primary);
+  }
+
+  .spider-info {
+    text-align: left;
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  .nav-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .nav-btn {
+    background: rgba(44, 10, 22, 0.65);
+    border: 1px solid rgba(255, 42, 77, 0.25);
+    color: var(--text-main);
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform .25s ease, background-color .25s, border-color .25s;
+    letter-spacing: 0.8px;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: linear-gradient(90deg, rgba(255, 42, 77, 0.28), rgba(58, 123, 213, 0.12));
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(255, 42, 77, 0.35);
+    transform: translateX(4px);
+    color: #fff;
+  }
+
+  .clock-widget {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid var(--border-glow);
+    text-align: center;
+  }
+
+  #realtime-clock {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.25rem;
+    color: var(--accent);
+    text-shadow: 0 0 8px var(--accent);
+  }
+
+  #realtime-date {
+    font-size: 0.78rem;
+    color: #d8b4bc;
+  }
+
+  /* Main Content Area */
+  .main-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .top-bar {
+    min-height: 58px;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border-glow);
+    background: rgba(4, 10, 26, 0.75);
+        display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-heading {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .top-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
+  .fps-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 42, 77, 0.12);
+    border: 1px solid var(--primary);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+  }
+
+  .btn-mini {
+    background: var(--primary);
+    color: #000;
+    border: none;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+  }
+
+  .btn-mini.off {
+    background: #334155;
+    color: #cbd5e1;
+  }
+
+  /* Tab Sections */
+  .content-scroll {
+    flex: 1;
+    padding: 22px 26px;
+    overflow-y: auto;
+  }
+
+  .tab-panel {
+    display: none;
+    animation: fadeSlide 0.35s ease;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Landscape Shop Cards */
+  .shop-landscape-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  .landscape-card {
+    background: linear-gradient(135deg, rgba(8, 22, 52, 0.92), rgba(3, 10, 26, 0.95));
+    border: 1px solid var(--primary);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), inset 0 0 18px rgba(255, 42, 77, 0.12);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .landscape-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 12px 30px rgba(255, 42, 77, 0.35);
+  }
+
+  .landscape-card::before {
+    content: "";
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 42, 77, 0.08), transparent);
+    transform: rotate(25deg);
+    pointer-events: none;
+  }
+
+  .card-left h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .card-left p {
+    font-size: 0.92rem;
+    color: #d8b4bc;
+  }
+
+  .card-right {
+    text-align: right;
+  }
+
+  .price-tag {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(0, 255, 204, 0.5);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .order-btn {
+    background: linear-gradient(90deg, var(--secondary), var(--primary));
+    color: #000;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.2s;
+  }
+
+  .order-btn:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 0 15px var(--primary);
+  }
+
+  .social-landscape-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .social-card {
+    background: rgba(6, 18, 42, 0.9);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Boost & Modes Grid */
+  .boost-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .mode-card {
+    background: var(--panel-bg);
+    border: 1px solid rgba(255, 42, 77, 0.28);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: 0.25s;
+  }
+
+  .mode-card.active-mode {
+    border-color: var(--accent);
+    background: rgba(0, 255, 204, 0.12);
+    box-shadow: 0 0 16px rgba(0, 255, 204, 0.25);
+  }
+
+  .mode-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .mode-sub {
+    font-size: 0.75rem;
+    color: #8ab4d8;
+  }
+
+  /* Toggle Switch */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #2a0f18;
+    transition: .3s;
+    border-radius: 24px;
+    border: 1px solid #475569;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #cbd5e1;
+    transition: .3s;
+    border-radius: 50%;
+  }
+  input:checked + .slider {
+    background-color: var(--primary);
+    border-color: #fff;
+    box-shadow: 0 0 10px var(--primary);
+  }
+  input:checked + .slider:before {
+    transform: translateX(24px);
+    background-color: #000;
+  }
+
+  /* Sliders & Selectors in Boost */
+  .optimizer-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-glow);
+    border-radius: 14px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .opt-group label {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.82rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .hz-group {
+    display: flex;
+    gap: 8px;
+  }
+
+  .hz-btn {
+    flex: 1;
+    padding: 8px;
+    background: #1a0a10;
+    border: 1px solid var(--primary);
+    color: #fff;
+    border-radius: 8px;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+  }
+
+  .hz-btn.selected {
+    background: var(--primary);
+    color: #000;
+    font-weight: 900;
+    box-shadow: 0 0 12px var(--primary);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+  }
+
+  .action-boost-btn {
+    margin-top: 16px;
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(90deg, var(--secondary), var(--primary), var(--accent));
+    border: none;
+    border-radius: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: #000;
+    cursor: pointer;
+    letter-spacing: 1px;
+  }
+
+  /* Theme & FX Manager */
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .theme-swatch {
+    padding: 16px;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: 0.25s;
+  }
+
+  .theme-swatch:hover {
+    transform: scale(1.04);
+  }
+
+  /* Spin Wheel */
+  .spin-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+  }
+
+  .wheel-wrapper {
+    position: relative;
+    width: 310px;
+    height: 310px;
+    margin-bottom: 18px;
+  }
+
+  .wheel-pointer {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 28px solid #ff0055;
+    z-index: 5;
+    filter: drop-shadow(0 0 8px #ff0055);
+  }
+
+  #spin-canvas {
+    border-radius: 50%;
+    border: 4px solid var(--primary);
+    box-shadow: 0 0 30px var(--primary);
+    transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+  }
+
+  /* TikTok Downloader */
+  .tt-box {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--panel-bg);
+    border: 1px solid var(--primary);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 0 25px rgba(255, 42, 77, 0.2);
+  }
+
+  .tt-input-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .tt-input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--primary);
+    background: #020612;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+  }
+
+  /* Mini Games Canvas Boxes */
+  .game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--panel-bg);
+    border: 1px solid var(--primary);
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  canvas.game-board {
+    background: #020510;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    max-width: 100%;
+    box-shadow: 0 0 20px rgba(255, 42, 77, 0.25);
+  }
+
+  /* Toast Notification */
+  #toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: rgba(4, 15, 38, 0.95);
+    border: 1px solid var(--accent);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.82rem;
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+    z-index: 9000;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s;
+    pointer-events: none;
+  }
+
+  #toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Independent floating Ular ambient widget */
+  .floating-spider-orb {
+    position: fixed;
+    bottom: 20px;
+    left: 290px;
+    background: rgba(24, 5, 12, 0.85);
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--primary);
+    z-index: 5;
+    pointer-events: none;
+    animation: driftOrb 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes driftOrb {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(25px, -12px); }
+  }
+
+  .content-scroll, .sidebar { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .glitch-logo, .spider-badge, .floating-spider-orb, .cube-wrapper, #spin-canvas { will-change: transform; }
+  button, .switch, canvas.game-board { touch-action: manipulation; }
+</style>
+</head>
+<body>
+
+<canvas id="galaxy-canvas"></canvas>
+
+<!-- 3D INTRO LOADER 0-100% -->
+<div id="loader-screen">
+  <div class="cube-wrapper">
+    <div class="cube-face front">Z</div>
+    <div class="cube-face back">🕷️</div>
+    <div class="cube-face right">Z</div>
+    <div class="cube-face left">K</div>
+    <div class="cube-face top">Z</div>
+    <div class="cube-face bottom">X</div>
+  </div>
+  <div class="loader-title">ZAKZZ // SPIDER</div>
+  <div class="progress-box">
+    <div id="progress-bar"></div>
+  </div>
+  <div id="progress-text">0%</div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app-container">
+  <!-- LEFT SIDEBAR MENU -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="glitch-logo">ZAKZZ</div>
+      <div class="sub-brand">SPIDER EDITION</div>
+      <div class="spider-badge">
+        <div class="spider-letter">🕷️</div>
+        <div class="spider-info">
+          <strong style="color:#fff;">SPIDER CORE</strong><br>
+          <span style="color:var(--accent);">● SYSTEM ONLINE</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-buttons">
+      <button class="nav-btn active" onclick="switchTab('tab-shop', 'MENU JUALAN ZAKZZ', this)">🛒 JUALAN ZAKZZ</button>
+      <button class="nav-btn" onclick="switchTab('tab-boost', 'GAME BOOST & MODE', this)">⚡ GAME BOOST & MODE</button>
+      <button class="nav-btn" onclick="switchTab('tab-theme', 'THEME & EFEK MANAGER', this)">🎨 THEME & EFEK</button>
+      <button class="nav-btn" onclick="switchTab('tab-spin', 'LUCKY SPIN ZAKZZ', this)">🎡 GAME SPIN</button>
+      <button class="nav-btn" onclick="switchTab('tab-tiktok', 'TIKTOK DOWNLOADER', this)">📥 TIKTOK DOWNLOADER</button>
+      <button class="nav-btn" onclick="switchTab('tab-dino', 'MINI GAME DINO RUNNER', this)">🦖 GAME DINO OFFLINE</button>
+      <button class="nav-btn" onclick="switchTab('tab-3d', 'GAME 3D TRENDING RUNNER', this)">🧊 GAME 3D TRENDING</button>
+    </nav>
+
+    <div class="clock-widget">
+      <div id="realtime-clock">00:00:00</div>
+      <div id="realtime-date">MEMUAT TANGGAL...</div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT STAGE -->
+  <main class="main-stage">
+    <header class="top-bar">
+      <div class="section-heading" id="header-title">MENU JUALAN ZAKZZ</div>
+    </header>
+
+    <div class="content-scroll">
+      <!-- 1. MENU JUALAN ZAKZZ (TERPISAH & BENTUK LANSKAP) -->
+      <section id="tab-shop" class="tab-panel active">
+        <div class="shop-landscape-grid">
+          <div class="landscape-card">
+            <div class="card-left">
+              <h3>🎬 FULL CUSTOM MP4</h3>
+              <p>Desain animasi video full custom premium HD + efek spesial ZAKZZ.</p>
+            </div>
+            <div class="card-right">
+              <span class="price-tag">15K</span>
+              <a class="order-btn" target="_blank" href="https://wa.me/6289668637799?text=Halo%20ZAKZZ,%20saya%20mau%20order%20FULL%20CUSTOM%20MP4%20(15K)">ORDER WA</a>
+            </div>
+          </div>
+
+          <div class="landscape-card">
+            <div class="card-left">
+              <h3>🖼️ FULL CUSTOM PNG</h3>
+              <p>Desain grafis / logo / poster full custom resolusi tinggi tajam.</p>
+            </div>
+            <div class="card-right">
+              <span class="price-tag">10K</span>
+              <a class="order-btn" target="_blank" href="https://wa.me/6289668637799?text=Halo%20ZAKZZ,%20saya%20mau%20order%20FULL%20CUSTOM%20PNG%20(10K)">ORDER WA</a>
+            </div>
+          </div>
+
+          <div class="landscape-card">
+            <div class="card-left">
+              <h3>🎞️ CUSTOM MP4</h3>
+              <p>Edit video custom template keren cepat & rapi siap pakai.</p>
+            </div>
+            <div class="card-right">
+              <span class="price-tag">10K</span>
+              <a class="order-btn" target="_blank" href="https://wa.me/6289668637799?text=Halo%20ZAKZZ,%20saya%20mau%20order%20CUSTOM%20MP4%20(10K)">ORDER WA</a>
+            </div>
+          </div>
+
+          <div class="landscape-card">
+            <div class="card-left">
+              <h3>✨ CUSTOM PNG</h3>
+              <p>Edit gambar / profil / banner custom simpel & elegan.</p>
+            </div>
+            <div class="card-right">
+              <span class="price-tag">5K</span>
+              <a class="order-btn" target="_blank" href="https://wa.me/6289668637799?text=Halo%20ZAKZZ,%20saya%20mau%20order%20CUSTOM%20PNG%20(5K)">ORDER WA</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-landscape-bar">
+          <div class="social-card">
+            <div>
+              <h4 style="font-family:'Orbitron'; color:var(--primary);">📢 SALURAN WHATSAPP ZAKZZ</h4>
+              <p style="font-size:0.85rem; color:#d8b4bc;">Info update, preset & giveaway terbaru</p>
+            </div>
+            <a class="order-btn" target="_blank" href="https://whatsapp.com/channel/0029VbDZFnVGJP8ErOwQoN2m">GABUNG SALURAN</a>
+          </div>
+
+          <div class="social-card">
+            <div>
+              <h4 style="font-family:'Orbitron'; color:var(--accent);">📱 WHATSAPP ADMIN ZAKZZ</h4>
+              <p style="font-size:0.85rem; color:#d8b4bc;">+62 896-6863-7799 (Fast Respon)</p>
+            </div>
+            <a class="order-btn" target="_blank" href="https://wa.me/6289668637799">CHAT SEKARANG</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MENU GAME BOOST & MODES (TERPISAH) -->
+      <section id="tab-boost" class="tab-panel">
+        <div class="top-controls" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div class="fps-pill">
+          <span>REAL FPS: <strong id="fps-value" style="color:var(--accent);">OFF</strong></span>
+          <button id="fps-toggle-btn" class="btn-mini off" onclick="toggleFPS()">OFF</button>
+        </div>
+        <div class="fps-pill">
+          <span>FAKE FPS: <strong id="fake-fps-value" style="color:#ff5c8a;">OFF</strong></span>
+          <button id="fake-fps-btn" class="btn-mini off" onclick="toggleFakeFPS()">OFF</button>
+        </div>
+        </div>
+        <div class="boost-grid" id="modes-container"></div>
+
+        <div class="optimizer-panel">
+          <div class="opt-group">
+            <label>🖥️ PENDINGIN LAYAR (REFRESH RATE)</label>
+            <div class="hz-group">
+              <button class="hz-btn" onclick="selectHz(60, this)">60Hz</button>
+              <button class="hz-btn" onclick="selectHz(90, this)">90Hz</button>
+              <button class="hz-btn" onclick="selectHz(120, this)">120Hz</button>
+            </div>
+          </div>
+
+          <div class="opt-group">
+            <label>🎯 SENSITIVITAS GAME & MOUSE BOOST: <span id="sens-val" style="color:var(--accent);">150%</span></label>
+            <input type="range" min="50" max="300" value="150" oninput="document.getElementById('sens-val').innerText = this.value + '%'">
+          </div>
+
+          <div class="opt-group">
+            <label>⚙️ CPU OPTIMIZER & HEMAT BATRE: <span id="cpu-val" style="color:var(--accent);">85%</span></label>
+            <input type="range" min="10" max="100" value="85" oninput="document.getElementById('cpu-val').innerText = this.value + '%'">
+          </div>
+
+          <div class="opt-group">
+            <label>🖼️ RESOLUSI BAYANGAN & ANALOG ANTI-BUG</label>
+            <select id="res-select" style="width:100%; padding:8px; background:#020612; color:#fff; border:1px solid var(--primary); border-radius:8px; font-family:'Rajdhani'; font-weight:700;">
+              <option>HD Smooth + Analog Presisi Ultra</option>
+              <option>FHD Extreme + Zero Delay Touch</option>
+              <option>Super Hemat Batre + Bayangan Rendah</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="action-boost-btn" onclick="applyGameBoost()">🚀 TERAPKAN SEMUA KONFIGURASI KE GAME</button>
+      </section>
+
+      <!-- 3. THEME & EFEK MANAGER (TERPISAH) -->
+      <section id="tab-theme" class="tab-panel">
+        <h3 style="font-family:'Orbitron'; margin-bottom:12px; color:var(--primary);">PILIH WARNA TEMA GALAXY</h3>
+        <div class="theme-grid">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#0a0307,#ff2a4d);" onclick="setTheme('#ff2a4d','#8b0f24','#ffd1d9','#0a0307','Laba-Laba 3D')">🕷️ TEMA LABA-LABA 3D</div>
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#020817,#00d2ff);" onclick="setTheme('#00d2ff','#3a7bd5','#00ffcc','#030610','Biru Galaxy')">🌌 BIRU GALAXY</div>
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#120321,#a855f7);" onclick="setTheme('#c084fc','#7e22ce','#f472b6','#090212','Ungu Nebula')">🔮 UNGU NEBULA</div>
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#1c0308,#ef4444);" onclick="setTheme('#ff3b5c','#991b1b','#fbbf24','#0f0204','Merah Crimson')">🔥 MERAH CRIMSON</div>
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#021a12,#10b981);" onclick="setTheme('#10b981','#047857','#a7f3d0','#010d09','Hijau Matrix')">🟢 HIJAU MATRIX</div>
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#1a1202,#f59e0b);" onclick="setTheme('#fbbf24','#b45309','#fef08a','#0d0901','Emas Cyber')">👑 EMAS CYBER</div>
+        </div>
+
+        <h3 style="font-family:'Orbitron'; margin-bottom:12px; color:var(--primary);">UBAH EFEK PARTIKEL GALAXY BERGERAK</h3>
+        <div class="theme-grid">
+          <div class="theme-swatch" style="background:rgba(255, 42, 77,0.15);" onclick="setGalaxyEffect('stars')">✨ BINTANG GALAXY</div>
+          <div class="theme-swatch" style="background:rgba(255, 42, 77,0.15);" onclick="setGalaxyEffect('warp')">🚀 WARP SPEED 3D</div>
+          <div class="theme-swatch" style="background:rgba(255, 42, 77,0.15);" onclick="setGalaxyEffect('matrix')">💻 HUJAN LABA-LABA</div>
+          <div class="theme-swatch" style="background:rgba(255, 42, 77,0.15);" onclick="setGalaxyEffect('orbs')">🫧 NEON PLASMA ORBS</div>
+        </div>
+      </section>
+
+      <!-- 4. GAME SPIN (BISA DIULANG-ULANG) -->
+      <section id="tab-spin" class="tab-panel">
+        <div class="spin-container">
+          <div class="wheel-wrapper">
+            <div class="wheel-pointer"></div>
+            <canvas id="spin-canvas" width="310" height="310"></canvas>
+          </div>
+          <button class="action-boost-btn" style="max-width:300px;" onclick="spinWheel()">🎰 PUTAR SPIN SEKARANG</button>
+          <p id="spin-result" style="margin-top:14px; font-family:'Orbitron'; font-size:1.1rem; color:var(--accent);">Siap memutar keberuntungan ZAKZZ!</p>
+        </div>
+      </section>
+
+      <!-- 5. TIKTOK DOWNLOADER -->
+      <section id="tab-tiktok" class="tab-panel">
+        <div class="tt-box">
+          <h3 style="font-family:'Orbitron'; color:var(--primary); margin-bottom:6px;">📥 TIKTOK VIDEO DOWNLOADER (NO WATERMARK)</h3>
+          <p style="font-size:0.9rem; color:#d8b4bc;">Tempel link video TikTok di bawah ini untuk mengunduh langsung tanpa keluar dari halaman ZAKZZ.</p>
+          <div class="tt-input-row">
+            <input type="text" id="tt-url" class="tt-input" placeholder="https://vt.tiktok.com/ZSxxxxxxx/ atau https://www.tiktok.com/@user/video/...">
+            <button class="order-btn" style="border:none; cursor:pointer;" onclick="fetchTikTok()">PROSES VIDEO</button>
+          </div>
+          <div id="tt-result" style="margin-top:18px;"></div>
+        </div>
+      </section>
+
+      <!-- 6. MINI GAME DINO RUNNER (SMOOTH & TIDAK KAKU) -->
+      <section id="tab-dino" class="tab-panel">
+        <div class="game-wrapper">
+          <div style="display:flex; justify-content:space-between; width:100%; max-width:720px; margin-bottom:10px; font-family:'Orbitron';">
+            <span>🦖 ZAKZZ CYBER DINO (SMOOTH PHYSICS)</span>
+            <span>SKOR: <strong id="dino-score" style="color:var(--accent);">0</strong></span>
+          </div>
+          <canvas id="dino-canvas" class="game-board" width="720" height="240"></canvas>
+          <p style="margin-top:10px; font-size:0.9rem; color:#d8b4bc;">Tekan <strong>SPASI / PANAH ATAS / TAP LAYAR</strong> untuk melompat (Bisa Double Jump!)</p>
+        </div>
+      </section>
+
+      <!-- 7. GAME 3D TRENDING (3D TUNNEL DODGER) -->
+      <section id="tab-3d" class="tab-panel">
+        <div class="game-wrapper">
+          <div style="display:flex; justify-content:space-between; width:100%; max-width:720px; margin-bottom:10px; font-family:'Orbitron';">
+            <span>🧊 GALAXY 3D TUNNEL RUNNER</span>
+            <span>SKOR 3D: <strong id="g3d-score" style="color:var(--accent);">0</strong></span>
+          </div>
+          <canvas id="game3d-canvas" class="game-board" width="720" height="320"></canvas>
+          <div style="margin-top:10px; display:flex; gap:15px; align-items:center;">
+            <button class="btn-mini" style="padding:8px 18px;" onpointerdown="move3D(-1)">◀ KIRI (A)</button>
+            <button class="order-btn" style="border:none; cursor:pointer;" onclick="reset3DGame()">MAIN / ULANGI</button>
+            <button class="btn-mini" style="padding:8px 18px;" onpointerdown="move3D(1)">KANAN (D) ▶</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="floating-spider-orb">🕷️ SPIDER SYSTEM</div>
+<div id="toast">Notifikasi ZAKZZ</div>
+
+<script>
+  /* ================= TOAST HELPER ================= */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerText = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  /* ================= 1. 3D LOADER ================= */
+  let loadPct = 0;
+  const pBar = document.getElementById('progress-bar');
+  const pText = document.getElementById('progress-text');
+  const loaderScreen = document.getElementById('loader-screen');
+  const appContainer = document.getElementById('app-container');
+
+  let loadStart = null;
+  function runLoader(now) {
+    if (loadStart === null) loadStart = now;
+    const t = Math.min(1, (now - loadStart) / 1500);
+    pBar.style.transform = `scaleX(${t})`;
+    pText.textContent = Math.floor(t * 100) + '%';
+    if (t < 1) return requestAnimationFrame(runLoader);
+      setTimeout(() => {
+        loaderScreen.style.display = 'none';
+        appContainer.style.opacity = '1';
+        showToast('SELAMAT DATANG DI ZAKZZ SPIDER SYSTEM!');
+      }, 250);
+  }
+  requestAnimationFrame(runLoader);
+
+  /* ================= 2. TAB NAVIGATION ================= */
+  function switchTab(tabId, title, btnEl) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    document.getElementById('header-title').innerText = title;
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+  }
+
+  /* ================= 3. REALTIME CLOCK ================= */
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('realtime-clock').innerText = now.toLocaleTimeString('id-ID', { hour12: false });
+    document.getElementById('realtime-date').innerText = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+/* ================= 4. FPS NATIVE BRIDGE ================= */
+let fpsEnabled = false;
+let fakeFpsEnabled = false;
+
+function refreshFpsControls() {
+  const mode = window.GGMPFPS.getMode();
+  fpsEnabled = mode === 'real';
+  fakeFpsEnabled = mode === 'fake';
+
+  const realBtn = document.getElementById('fps-toggle-btn');
+  const realValue = document.getElementById('fps-value');
+  const fakeBtn = document.getElementById('fake-fps-btn');
+  const fakeValue = document.getElementById('fake-fps-value');
+
+  realBtn.innerText = fpsEnabled ? 'ON' : 'OFF';
+  realBtn.classList.toggle('off', !fpsEnabled);
+  realValue.innerText = fpsEnabled ? 'AKTIF' : 'OFF';
+
+  fakeBtn.innerText = fakeFpsEnabled ? 'ON' : 'OFF';
+  fakeBtn.classList.toggle('off', !fakeFpsEnabled);
+  fakeValue.innerText = fakeFpsEnabled ? 'AKTIF' : 'OFF';
+}
+
+function toggleFPS() {
+  if (!window.GGMPFPS) {
+    showToast('Bridge FPS native belum terhubung');
+    return;
+  }
+
+  try {
+    const enable = window.GGMPFPS.getMode() !== 'real';
+    const ok = window.GGMPFPS.toggleReal(enable);
+
+    if (!ok) {
+      window.GGMPFPS.openOverlaySettings();
+      showToast('Izinkan tampil di atas aplikasi, lalu tekan ON lagi');
+      return;
+    }
+
+    refreshFpsControls();
+    showToast(enable ? 'Overlay FPS diaktifkan' : 'Overlay FPS dimatikan');
+  } catch (e) {
+    showToast('Bridge FPS belum siap');
+  }
+}
+
+function toggleFakeFPS() {
+  if (!window.GGMPFPS) {
+    showToast('Bridge FPS native belum terhubung');
+    return;
+  }
+
+  try {
+    const enable = window.GGMPFPS.getMode() !== 'fake';
+    const ok = window.GGMPFPS.toggleFake(enable);
+
+    if (!ok) {
+      window.GGMPFPS.openOverlaySettings();
+      showToast('Izinkan tampil di atas aplikasi, lalu tekan ON lagi');
+      return;
+    }
+
+    refreshFpsControls();
+    showToast(enable ? 'Mode tampilan diaktifkan' : 'Overlay FPS dimatikan');
+  } catch (e) {
+    showToast('Bridge FPS belum siap');
+  }
+}
+
+
+  /* ================= 5. GALAXY BACKGROUND & EFFECT SWITCHER ================= */
+  const gCanvas = document.getElementById('galaxy-canvas');
+  const gCtx = gCanvas.getContext('2d');
+  let galaxyEffect = 'stars';
+  let particles = [];
+
+  let primaryColor = '#ff2a4d';
+  let nebula;
+  function buildNebula() {
+    const x = gCanvas.width * 0.7, y = gCanvas.height * 0.3;
+    nebula = gCtx.createRadialGradient(x, y, 20, x, y, 420);
+    nebula.addColorStop(0, primaryColor + '22');
+    nebula.addColorStop(1, 'transparent');
+  }
+  function resizeGalaxy() {
+    gCanvas.width = window.innerWidth;
+    gCanvas.height = window.innerHeight;
+    buildNebula();
+  }
+  window.addEventListener('resize', resizeGalaxy);
+  resizeGalaxy();
+
+  for (let i = 0; i < 140; i++) {
+    particles.push({
+      x: Math.random() * gCanvas.width,
+      y: Math.random() * gCanvas.height,
+      z: Math.random() * gCanvas.width,
+      r: Math.random() * 2.2 + 0.6,
+      vx: (Math.random() - 0.5) * 0.7,
+      vy: (Math.random() - 0.5) * 0.7,
+      char: Math.random() > 0.5 ? '🕷️' : 'Z'
+    });
+  }
+
+  function setGalaxyEffect(fx) {
+    galaxyEffect = fx;
+    showToast('Efek Galaxy diubah ke: ' + fx.toUpperCase());
+  }
+
+  /* ================= JARING & LABA-LABA 3D ================= */
+  function drawSpiderScene(t) {
+    const c = gCtx, W = gCanvas.width, H = gCanvas.height;
+    const cx = W * 0.62, cy = H * 0.45, R = Math.max(W, H) * 0.6;
+    const ry = Math.sin(t * 0.4) * 0.5, rx = Math.cos(t * 0.3) * 0.3;
+    // proyeksi perspektif: jaring berbentuk corong yang berayun
+    const pt = (a, r) => {
+      const x = Math.cos(a) * r, y = Math.sin(a) * r, z = (r / R - 0.5) * -260;
+      const x1 = x * Math.cos(ry) + z * Math.sin(ry), z1 = z * Math.cos(ry) - x * Math.sin(ry);
+      const y1 = y * Math.cos(rx) - z1 * Math.sin(rx), z2 = y * Math.sin(rx) + z1 * Math.cos(rx);
+      const k = 700 / Math.max(200, 700 + z2);
+      return [cx + x1 * k, cy + y1 * k];
+    };
+    c.strokeStyle = primaryColor + '55';
+    c.lineWidth = 1;
+    c.beginPath();
+    for (let i = 0; i < 14; i++) {
+      const a = i * Math.PI / 7;
+      c.moveTo(...pt(a, 0)); c.lineTo(...pt(a, R));
+      for (let j = 1; j <= 8; j++) {
+        const r = R * j / 8;
+        c.moveTo(...pt(a, r));
+        c.quadraticCurveTo(...pt(a + Math.PI / 14, r * 0.86), ...pt(a + Math.PI / 7, r));
+      }
+    }
+    c.stroke();
+
+    // laba-laba turun naik pada benang
+    [[0.38, 1.3, 0], [0.7, 0.8, 2], [0.9, 1.0, 4]].forEach(([fx, size, ph]) => {
+      const x = W * fx + Math.sin(t + ph) * 18;
+      const y = H * 0.35 + Math.sin(t * 0.7 + ph) * H * 0.2;
+      c.strokeStyle = '#ffffff66';
+      c.beginPath(); c.moveTo(W * fx, 0); c.lineTo(x, y); c.stroke();
+      c.save();
+      c.translate(x, y); c.scale(size, size);
+      c.shadowColor = '#000'; c.shadowBlur = 14; c.shadowOffsetX = 14; c.shadowOffsetY = 18;
+      c.strokeStyle = primaryColor; c.lineWidth = 3; c.lineCap = 'round';
+      for (let side = -1; side <= 1; side += 2) {
+        for (let l = 0; l < 4; l++) {
+          const w = Math.sin(t * 6 + l * 1.7 + side) * 4;
+          c.beginPath(); c.moveTo(side * 6, l * 4 - 6);
+          c.lineTo(side * (28 + w), l * 13 - 28);
+          c.lineTo(side * (38 + w), l * 18 - 18);
+          c.stroke();
+        }
+      }
+      const ball = (bx, by, r) => {
+        const g = c.createRadialGradient(bx - r * 0.4, by - r * 0.4, 1, bx, by, r);
+        g.addColorStop(0, '#ff8095'); g.addColorStop(0.35, '#6b0f1f'); g.addColorStop(1, '#050002');
+        c.fillStyle = g;
+        c.beginPath(); c.arc(bx, by, r, 0, Math.PI * 2); c.fill();
+      };
+      ball(0, -8, 17); ball(0, 13, 11);
+      c.shadowColor = 'transparent'; c.fillStyle = '#fff';
+      c.fillRect(-6, 17, 3, 3); c.fillRect(3, 17, 3, 3);
+      c.restore();
+    });
+  }
+
+  function renderGalaxy(dt) {
+        gCtx.fillStyle = 'rgba(10, 3, 7, 0.28)';
+    gCtx.fillRect(0, 0, gCanvas.width, gCanvas.height);
+
+    // Nebula glow
+    gCtx.fillStyle = nebula;
+    gCtx.fillRect(0, 0, gCanvas.width, gCanvas.height);
+
+    drawSpiderScene(Date.now() * 0.001);
+
+    particles.forEach(p => {
+      if (galaxyEffect === 'stars') {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.x < 0) p.x = gCanvas.width;
+        if (p.x > gCanvas.width) p.x = 0;
+        if (p.y < 0) p.y = gCanvas.height;
+        if (p.y > gCanvas.height) p.y = 0;
+        gCtx.beginPath();
+        gCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        gCtx.fillStyle = primaryColor;
+        gCtx.fill();
+      } else if (galaxyEffect === 'warp') {
+        p.z -= 7 * dt;
+        if (p.z <= 1) p.z = gCanvas.width;
+        const sx = (p.x - gCanvas.width / 2) * (gCanvas.width / p.z) + gCanvas.width / 2;
+        const sy = (p.y - gCanvas.height / 2) * (gCanvas.width / p.z) + gCanvas.height / 2;
+        const size = (1 - p.z / gCanvas.width) * 4;
+        gCtx.beginPath();
+        gCtx.arc(sx, sy, Math.max(0.5, size), 0, Math.PI * 2);
+        gCtx.fillStyle = '#ffffff';
+        gCtx.fill();
+      } else if (galaxyEffect === 'matrix') {
+        p.y += 3.5 * dt;
+        if (p.y > gCanvas.height) p.y = 0;
+        gCtx.font = '14px Share Tech Mono';
+        gCtx.fillStyle = primaryColor;
+        gCtx.fillText(p.char, p.x, p.y);
+      } else if (galaxyEffect === 'orbs') {
+        p.x += Math.sin(Date.now() * 0.001 + p.r) * 1.2 * dt;
+        p.y -= 0.9 * dt;
+        if (p.y < -10) p.y = gCanvas.height + 10;
+        gCtx.beginPath();
+        gCtx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2);
+        gCtx.fillStyle = primaryColor + '44';
+        gCtx.fill();
+      }
+    });
+  }
+
+  /* ================= 6. GAME BOOST MODES GENERATOR ================= */
+  const allModes = [
+    { name: 'MODE ANTI BUG', desc: 'Stabilizer frame & anti force close' },
+    { name: 'MODE CHEAT', desc: 'Simulasi crosshair & aim assist visual' },
+    { name: 'MODE AMBATUKAM', desc: 'Overclock penuh power maksimal' },
+    { name: 'MODE AMBALADOR', desc: 'Turbo respons sentuhan layar' },
+    { name: 'MODE BRUTAL', desc: 'Performa agresif tanpa kompromi' },
+    { name: 'MODE SKYYTREE', desc: 'Pembersih cache RAM otomatis' },
+    { name: 'MODE TRYHARD', desc: 'Fokus turnamen & zero latency' },
+    { name: 'MODE TUPAI', desc: 'Gerakan lincah & fast reflex' },
+    { name: 'MODE TIPIS TIPIS', desc: 'Santai hemat daya tetap mulus' },
+    { name: 'MODE FLADO', desc: 'Boost jaringan & ping stabil' },
+    { name: 'MODE ARKANS', desc: 'Keseimbangan suhu & FPS tinggi' },
+    { name: 'MODE RAFAIZ', desc: 'Sensitivitas licin head-lock' },
+    { name: 'MODE KLUNZA', desc: 'Anti frame drop saat war ramai' },
+    { name: 'MODE LORRY', desc: 'Heavy duty GPU rendering' },
+    { name: 'MODE ROO', desc: 'Fast jump & movement response' },
+    { name: 'MODE TIYAR', desc: 'Pro player custom tuning' }
+  ];
+
+  const modesContainer = document.getElementById('modes-container');
+  allModes.forEach((m, idx) => {
+    const card = document.createElement('div');
+    card.className = 'mode-card';
+    card.innerHTML = `
+      <div>
+        <div class="mode-label">${m.name}</div>
+        <div class="mode-sub">${m.desc}</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" autocomplete="off" onchange="toggleModeCard(this, '${m.name}')">
+        <span class="slider"></span>
+      </label>
+    `;
+    modesContainer.appendChild(card);
+  });
+
+  function toggleModeCard(checkbox, modeName) {
+    const card = checkbox.closest('.mode-card');
+    if (checkbox.checked) {
+      card.classList.add('active-mode');
+      showToast(modeName + ' : ON');
+    } else {
+      card.classList.remove('active-mode');
+      showToast(modeName + ' : OFF');
+    }
+  }
+
+  let selectedHz = null;
+  function selectHz(hz, btn) {
+    selectedHz = hz;
+    document.querySelectorAll('.hz-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    showToast('Pendingin Layar diatur ke ' + hz + 'Hz');
+  }
+
+  function applyGameBoost() {
+    const activeCount = document.querySelectorAll('#modes-container input:checked').length;
+    const res = document.getElementById('res-select').value;
+    showToast(`SUKSES! ${activeCount} Mode aktif | ${selectedHz ? selectedHz + 'Hz' : 'Hz OFF'} | ${res}`);
+  }
+
+  /* ================= 7. THEME MANAGER ================= */
+  function setTheme(primary, secondary, accent, bg, label) {
+    document.documentElement.style.setProperty('--primary', primary);
+    document.documentElement.style.setProperty('--secondary', secondary);
+    document.documentElement.style.setProperty('--accent', accent);
+    document.documentElement.style.setProperty('--bg-dark', bg);
+    document.documentElement.style.setProperty('--border-glow', primary + '73');
+    primaryColor = primary;
+    buildNebula();
+    showToast('Tema aktif: ' + label);
+  }
+
+  /* ================= 8. SPIN WHEEL (UNLIMITED REPEAT) ================= */
+  const spinCanvas = document.getElementById('spin-canvas');
+  const sCtx = spinCanvas.getContext('2d');
+  const prizes = ['DISKON 50%', 'CUSTOM PNG 5K', 'ZONK COBA LAGI', 'FULL CUSTOM 10K', 'VIP PRESET', 'FREE STICKER', 'JACKPOT ZAKZZ', 'SPIN LAGI'];
+  const sliceColors = ['#9f1239', '#1a0a10', '#7f1d1d', '#2a0f18', '#ff2a4d', '#3b0713', '#9f1239', '#1a0a10'];
+  let currentRotation = 0;
+
+  function drawWheel() {
+    const arc = (2 * Math.PI) / prizes.length;
+    for (let i = 0; i < prizes.length; i++) {
+      const angle = i * arc;
+      sCtx.beginPath();
+      sCtx.fillStyle = sliceColors[i];
+      sCtx.moveTo(155, 155);
+      sCtx.arc(155, 155, 150, angle, angle + arc);
+      sCtx.fill();
+      sCtx.strokeStyle = '#ff2a4d';
+      sCtx.stroke();
+
+      sCtx.save();
+      sCtx.translate(155, 155);
+      sCtx.rotate(angle + arc / 2);
+      sCtx.fillStyle = '#fff';
+      sCtx.font = 'bold 11px Orbitron';
+      sCtx.fillText(prizes[i], 48, 4);
+      sCtx.restore();
+    }
+  }
+  drawWheel();
+
+  let spinning = false;
+  function spinWheel() {
+    if (spinning) return;
+    spinning = true;
+    const extraDeg = Math.floor(1440 + Math.random() * 1440);
+    currentRotation += extraDeg;
+    spinCanvas.style.transform = `rotate(${currentRotation}deg)`;
+    document.getElementById('spin-result').innerText = 'Memutar roda keberuntungan...';
+    setTimeout(() => {
+      const normalized = (360 - (currentRotation % 360) + 270) % 360;
+      const idx = Math.floor(normalized / (360 / prizes.length)) % prizes.length;
+      document.getElementById('spin-result').innerText = 'HASIL: ' + prizes[idx] + ' (Klik lagi untuk ulang!)';
+      showToast('Spin selesai: ' + prizes[idx]);
+      spinning = false;
+    }, 4050);
+  }
+
+  /* ================= 9. TIKTOK DOWNLOADER ================= */
+  async function fetchTikTok() {
+    const url = document.getElementById('tt-url').value.trim();
+    const resBox = document.getElementById('tt-result');
+    if (!url) {
+      showToast('Masukkan link video TikTok terlebih dahulu!');
+      return;
+    }
+    resBox.innerHTML = '<p style="color:var(--accent); font-family:Orbitron;">⏳ Mengambil data video TikTok...</p>';
+    try {
+      const response = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}`);
+      const json = await response.json();
+      if (json && json.data && json.data.play) {
+        const d = json.data;
+        resBox.innerHTML = `
+          <div style="display:flex; gap:16px; align-items:center; background:rgba(0,0,0,0.6); padding:14px; border-radius:12px; border:1px solid var(--accent);">
+            <img src="${d.cover}" style="width:90px; height:120px; object-fit:cover; border-radius:8px;">
+            <div style="flex:1;">
+              <h4 style="color:#fff; margin-bottom:6px;">${d.title || 'Video TikTok ZAKZZ'}</h4>
+              <p style="font-size:0.85rem; color:#d8b4bc; margin-bottom:10px;">Author: @${d.author.unique_id}</p>
+              <a href="${d.play}" target="_blank" download="zakzz-tiktok.mp4" class="order-btn">⬇️ DOWNLOAD MP4 (NO WATERMARK)</a>
+              ${d.music ? `<a href="${d.music}" target="_blank" class="order-btn" style="margin-left:8px; background:#10b981;">🎵 AUDIO MP3</a>` : ''}
+            </div>
+          </div>
+        `;
+        showToast('Video TikTok siap diunduh!');
+      } else {
+        throw new Error('Invalid link');
+      }
+    } catch (err) {
+      resBox.innerHTML = '<p style="color:#ff4d6d;">Gagal mengambil video. Pastikan link TikTok valid & publik, lalu coba lagi.</p>';
+    }
+  }
+
+  /* ================= 10. SMOOTH CYBER DINO GAME (TIDAK KAKU) ================= */
+  const dinoCanvas = document.getElementById('dino-canvas');
+  const dCtx = dinoCanvas.getContext('2d');
+  let dino = { x: 70, y: 175, w: 34, h: 38, vy: 0, gravity: 0.65, jumpPower: -12.5, jumps: 0, tilt: 0 };
+  let obstacles = [];
+  let dinoScore = 0;
+  let dinoSpeed = 5.5;
+  let dinoGameOver = false;
+  let dinoFrame = 0;
+  let dinoSpawn = 0;
+
+  function jumpDino() {
+    if (dinoGameOver) {
+      dino = { x: 70, y: 175, w: 34, h: 38, vy: 0, gravity: 0.65, jumpPower: -12.5, jumps: 0, tilt: 0 };
+      obstacles = [];
+      dinoScore = 0;
+      dinoSpeed = 5.5;
+      dinoGameOver = false;
+      return;
+    }
+    if (dino.jumps < 2) {
+      dino.vy = dino.jumpPower;
+      dino.jumps++;
+    }
+  }
+
+  dinoCanvas.addEventListener('pointerdown', (e) => { e.preventDefault(); jumpDino(); });
+  window.addEventListener('keydown', (e) => {
+    if ((e.code === 'Space' || e.code === 'ArrowUp') && document.getElementById('tab-dino').classList.contains('active')) {
+      e.preventDefault();
+      jumpDino();
+    }
+  });
+
+  function updateDino(dt) {
+    dCtx.clearRect(0, 0, dinoCanvas.width, dinoCanvas.height);
+
+    // Smooth scrolling grid floor
+    dCtx.strokeStyle = '#ff2a4d55';
+    dCtx.lineWidth = 2;
+    dCtx.beginPath();
+    dCtx.moveTo(0, 213);
+    dCtx.lineTo(dinoCanvas.width, 213);
+    dCtx.stroke();
+
+    if (!dinoGameOver) {
+      dinoFrame += dt;
+      dino.y += dino.vy * dt + 0.5 * dino.gravity * dt * dt;
+      dino.vy += dino.gravity * dt;
+      // Smooth rotation based on vertical velocity
+      dino.tilt = Math.max(-0.35, Math.min(0.35, dino.vy * 0.03));
+
+      if (dino.y >= 175) {
+        dino.y = 175;
+        dino.vy = 0;
+        dino.jumps = 0;
+        dino.tilt = 0;
+      }
+
+      dinoSpawn += dt;
+      if (dinoSpawn >= 85) {
+        dinoSpawn -= 85;
+        const h = 28 + Math.random() * 22;
+        obstacles.push({ x: dinoCanvas.width + 20, y: 213 - h, w: 22, h: h });
+      }
+
+      dinoScore += dt;
+      dinoSpeed += 0.0015 * dt;
+      document.getElementById('dino-score').innerText = Math.floor(dinoScore / 5);
+    }
+
+    // Draw Smooth Animated Dino
+    dCtx.save();
+    dCtx.translate(dino.x + dino.w / 2, dino.y + dino.h / 2);
+    dCtx.rotate(dino.tilt);
+    dCtx.fillStyle = '#ffd1d9';
+    dCtx.beginPath();
+    dCtx.roundRect(-dino.w / 2, -dino.h / 2, dino.w, dino.h, 8);
+    dCtx.fill();
+    // Eye
+    dCtx.fillStyle = '#000';
+    dCtx.fillRect(4, -12, 5, 5);
+    // Smooth leg animation
+    const legOffset = dino.y === 175 ? Math.sin(dinoFrame * 0.35) * 5 : 3;
+    dCtx.fillStyle = '#ff2a4d';
+    dCtx.fillRect(-10, dino.h / 2 - 2, 7, 6 + legOffset);
+    dCtx.fillRect(3, dino.h / 2 - 2, 7, 6 - legOffset);
+    dCtx.restore();
+
+    // Obstacles
+    for (let i = obstacles.length - 1; i >= 0; i--) {
+      const ob = obstacles[i];
+      if (!dinoGameOver) ob.x -= dinoSpeed * dt;
+      dCtx.fillStyle = '#ff0055';
+      dCtx.beginPath();
+      dCtx.roundRect(ob.x, ob.y, ob.w, ob.h, 5);
+      dCtx.fill();
+
+      // Collision check with forgiving hitbox
+      if (
+        dino.x + 6 < ob.x + ob.w - 4 &&
+        dino.x + dino.w - 6 > ob.x + 4 &&
+        dino.y + 6 < ob.y + ob.h &&
+        dino.y + dino.h - 4 > ob.y
+      ) {
+        dinoGameOver = true;
+      }
+
+      if (ob.x + ob.w < 0) obstacles.splice(i, 1);
+    }
+
+    if (dinoGameOver) {
+      dCtx.fillStyle = 'rgba(0,0,0,0.65)';
+      dCtx.fillRect(0, 0, dinoCanvas.width, dinoCanvas.height);
+      dCtx.fillStyle = '#fff';
+      dCtx.font = 'bold 24px Orbitron';
+      dCtx.textAlign = 'center';
+      dCtx.fillText('GAME OVER! KLIK / TEKAN SPASI UNTUK MAIN LAGI', dinoCanvas.width / 2, 125);
+      dCtx.textAlign = 'left';
+    }
+
+  }
+
+  /* ================= 11. GAME 3D TRENDING (3D PERSPECTIVE TUNNEL) ================= */
+  const g3dCanvas = document.getElementById('game3d-canvas');
+  const c3 = g3dCanvas.getContext('2d');
+  let playerLane = 0; // -1 left, 0 center, 1 right
+  let blocks3D = [];
+  let score3D = 0;
+  let over3D = false;
+  let tick3D = 0;
+  let shipPos = 0;
+
+  function move3D(dir) {
+    if (over3D) return;
+    playerLane = Math.max(-1, Math.min(1, playerLane + dir));
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (!document.getElementById('tab-3d').classList.contains('active')) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') move3D(-1);
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') move3D(1);
+  });
+
+  function reset3DGame() {
+    playerLane = 0;
+    blocks3D = [];
+    score3D = 0;
+    over3D = false;
+  }
+
+  function render3DGame(dt) {
+    const W = g3dCanvas.width;
+    const H = g3dCanvas.height;
+    const vanishX = W / 2;
+    const vanishY = H * 0.35;
+
+    c3.fillStyle = '#030714';
+    c3.fillRect(0, 0, W, H);
+
+    // 3D Perspective Grid Floor
+    c3.strokeStyle = 'rgba(255, 42, 77, 0.35)';
+    c3.lineWidth = 1.5;
+    [-1.5, -0.5, 0.5, 1.5].forEach(laneEdge => {
+      c3.beginPath();
+      c3.moveTo(vanishX + laneEdge * 30, vanishY);
+      c3.lineTo(vanishX + laneEdge * 220, H);
+      c3.stroke();
+    });
+
+    for (let z = 0.1; z <= 1; z += 0.15) {
+      const y = vanishY + (H - vanishY) * (z * z);
+      c3.beginPath();
+      c3.moveTo(0, y);
+      c3.lineTo(W, y);
+      c3.stroke();
+    }
+
+    if (!over3D) {
+      tick3D += dt;
+      score3D += dt;
+      document.getElementById('g3d-score').innerText = Math.floor(score3D / 4);
+      if (tick3D >= 42) {
+        tick3D -= 42;
+        const randomLane = [-1, 0, 1][Math.floor(Math.random() * 3)];
+        blocks3D.push({ lane: randomLane, z: 0.05 });
+      }
+    }
+
+    // Update & Draw 3D Cubes
+    for (let i = blocks3D.length - 1; i >= 0; i--) {
+      const b = blocks3D[i];
+      if (!over3D) b.z += 0.018 * dt;
+      const scale = b.z * b.z;
+      const bx = vanishX + b.lane * (30 + 190 * scale);
+      const by = vanishY + (H - vanishY) * scale;
+      const size = 12 + 58 * scale;
+
+      // 3D Cube Effect
+      c3.fillStyle = '#ff0055';
+      c3.fillRect(bx - size / 2, by - size, size, size);
+      c3.fillStyle = '#ff5c8a';
+      c3.fillRect(bx - size / 2 + 4, by - size - 6, size, 6);
+      c3.strokeStyle = '#fff';
+      c3.strokeRect(bx - size / 2, by - size, size, size);
+
+      if (b.z > 0.88 && b.z < 0.98 && b.lane === playerLane) {
+        over3D = true;
+      }
+      if (b.z > 1.1) blocks3D.splice(i, 1);
+    }
+
+    // Draw 3D Player Ship
+    shipPos += (playerLane - shipPos) * (1 - Math.pow(0.75, dt));
+    const px = vanishX + shipPos * 195;
+    const py = H - 28;
+    c3.fillStyle = '#ffd1d9';
+    c3.beginPath();
+    c3.moveTo(px, py - 34);
+    c3.lineTo(px - 28, py + 10);
+    c3.lineTo(px + 28, py + 10);
+    c3.closePath();
+    c3.fill();
+
+    if (over3D) {
+      c3.fillStyle = 'rgba(0,0,0,0.7)';
+      c3.fillRect(0, 0, W, H);
+      c3.fillStyle = '#fff';
+      c3.font = 'bold 22px Orbitron';
+      c3.textAlign = 'center';
+      c3.fillText('TABRAKAN 3D! KLIK "MAIN / ULANGI"', W / 2, H / 2);
+      c3.textAlign = 'left';
+    }
+
+  }
+
+  /* ================= 12. SATU LOOP ANIMASI ================= */
+  const dinoTab = document.getElementById('tab-dino');
+  const tab3d = document.getElementById('tab-3d');
+  let prevTime = performance.now();
+  function mainLoop(now) {
+    // dt = 1 setara satu frame di 60Hz, jadi kecepatan sama di 60/90/120Hz
+    const dt = Math.max(0, Math.min(3, (now - prevTime) / (1000 / 60)));
+    prevTime = now;
+    renderGalaxy(dt);
+    if (dinoTab.classList.contains('active')) updateDino(dt);
+    if (tab3d.classList.contains('active')) render3DGame(dt);
+    requestAnimationFrame(mainLoop);
+  }
+  requestAnimationFrame(mainLoop);
+</script>
+</body>
+</html>
