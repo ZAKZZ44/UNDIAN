@@ -153,12 +153,75 @@ input:checked+.slider:before{transform:translateX(18px);background:#fff}
 body.dbg,body.dbg *{touch-action:manipulation}
 body.dbg .x-pad{touch-action:none}
 
-/* ================= FPS ================= */
-.dpad{display:grid;grid-template-areas:". u ." "l c r" ". d .";gap:6px;justify-content:center;margin-top:6px}
-.fps-size{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-weight:700}
-.ib{flex-shrink:0;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;font-size:13px;color:var(--text-main);border:1px solid var(--glass-border);background:rgba(var(--ac-rgb),.07);transition:transform .4s var(--ease),background .3s,color .3s,border-color .3s}
-.ib:hover{border-color:var(--ac);color:var(--ac)}
-.ib:active{transform:scale(.88)}
+/* ================= FPS  ================= */
+let fpsEnabled = false;
+let fakeFpsEnabled = false;
+
+function refreshFpsControls() {
+  const mode = window.GGMPFPS.getMode();
+  fpsEnabled = mode === 'real';
+  fakeFpsEnabled = mode === 'fake';
+
+  const realBtn = document.getElementById('fps-toggle-btn');
+  const realValue = document.getElementById('fps-value');
+  const fakeBtn = document.getElementById('fake-fps-btn');
+  const fakeValue = document.getElementById('fake-fps-value');
+
+  realBtn.innerText = fpsEnabled ? 'ON' : 'OFF';
+  realBtn.classList.toggle('off', !fpsEnabled);
+  realValue.innerText = fpsEnabled ? 'AKTIF' : 'OFF';
+
+  fakeBtn.innerText = fakeFpsEnabled ? 'ON' : 'OFF';
+  fakeBtn.classList.toggle('off', !fakeFpsEnabled);
+  fakeValue.innerText = fakeFpsEnabled ? 'AKTIF' : 'OFF';
+}
+
+function toggleFPS() {
+  if (!window.GGMPFPS) {
+    showToast('Bridge FPS native belum terhubung');
+    return;
+  }
+
+  try {
+    const enable = window.GGMPFPS.getMode() !== 'real';
+    const ok = window.GGMPFPS.toggleReal(enable);
+
+    if (!ok) {
+      window.GGMPFPS.openOverlaySettings();
+      showToast('Izinkan tampil di atas aplikasi, lalu tekan ON lagi');
+      return;
+    }
+
+    refreshFpsControls();
+    showToast(enable ? 'Overlay FPS diaktifkan' : 'Overlay FPS dimatikan');
+  } catch (e) {
+    showToast('Bridge FPS belum siap');
+  }
+}
+
+function toggleFakeFPS() {
+  if (!window.GGMPFPS) {
+    showToast('Bridge FPS native belum terhubung');
+    return;
+  }
+
+  try {
+    const enable = window.GGMPFPS.getMode() !== 'fake';
+    const ok = window.GGMPFPS.toggleFake(enable);
+
+    if (!ok) {
+      window.GGMPFPS.openOverlaySettings();
+      showToast('Izinkan tampil di atas aplikasi, lalu tekan ON lagi');
+      return;
+    }
+
+    refreshFpsControls();
+    showToast(enable ? 'Mode tampilan diaktifkan' : 'Overlay FPS dimatikan');
+  } catch (e) {
+    showToast('Bridge FPS belum siap');
+  }
+}
+
 
 /* ================= GRAFIK MC ================= */
 #grafik{--mcg:var(--blue);--mcg-glow:rgba(var(--ac-rgb),.35)}
