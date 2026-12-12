@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#000000">
-<title>ZAKZZ</title>
+<title>GGMP · ZAKZZ Edition</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Marcellus&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -153,75 +153,12 @@ input:checked+.slider:before{transform:translateX(18px);background:#fff}
 body.dbg,body.dbg *{touch-action:manipulation}
 body.dbg .x-pad{touch-action:none}
 
-/* ================= FPS  ================= */
-let fpsEnabled = false;
-let fakeFpsEnabled = false;
-
-function refreshFpsControls() {
-  const mode = window.GGMPFPS.getMode();
-  fpsEnabled = mode === 'real';
-  fakeFpsEnabled = mode === 'fake';
-
-  const realBtn = document.getElementById('fps-toggle-btn');
-  const realValue = document.getElementById('fps-value');
-  const fakeBtn = document.getElementById('fake-fps-btn');
-  const fakeValue = document.getElementById('fake-fps-value');
-
-  realBtn.innerText = fpsEnabled ? 'ON' : 'OFF';
-  realBtn.classList.toggle('off', !fpsEnabled);
-  realValue.innerText = fpsEnabled ? 'AKTIF' : 'OFF';
-
-  fakeBtn.innerText = fakeFpsEnabled ? 'ON' : 'OFF';
-  fakeBtn.classList.toggle('off', !fakeFpsEnabled);
-  fakeValue.innerText = fakeFpsEnabled ? 'AKTIF' : 'OFF';
-}
-
-function toggleFPS() {
-  if (!window.GGMPFPS) {
-    showToast('Bridge FPS native belum terhubung');
-    return;
-  }
-
-  try {
-    const enable = window.GGMPFPS.getMode() !== 'real';
-    const ok = window.GGMPFPS.toggleReal(enable);
-
-    if (!ok) {
-      window.GGMPFPS.openOverlaySettings();
-      showToast('Izinkan tampil di atas aplikasi, lalu tekan ON lagi');
-      return;
-    }
-
-    refreshFpsControls();
-    showToast(enable ? 'Overlay FPS diaktifkan' : 'Overlay FPS dimatikan');
-  } catch (e) {
-    showToast('Bridge FPS belum siap');
-  }
-}
-
-function toggleFakeFPS() {
-  if (!window.GGMPFPS) {
-    showToast('Bridge FPS native belum terhubung');
-    return;
-  }
-
-  try {
-    const enable = window.GGMPFPS.getMode() !== 'fake';
-    const ok = window.GGMPFPS.toggleFake(enable);
-
-    if (!ok) {
-      window.GGMPFPS.openOverlaySettings();
-      showToast('Izinkan tampil di atas aplikasi, lalu tekan ON lagi');
-      return;
-    }
-
-    refreshFpsControls();
-    showToast(enable ? 'Mode tampilan diaktifkan' : 'Overlay FPS dimatikan');
-  } catch (e) {
-    showToast('Bridge FPS belum siap');
-  }
-}
-
+/* ================= FPS ================= */
+.dpad{display:grid;grid-template-areas:". u ." "l c r" ". d .";gap:6px;justify-content:center;margin-top:6px}
+.fps-size{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-weight:700}
+.ib{flex-shrink:0;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;font-size:13px;color:var(--text-main);border:1px solid var(--glass-border);background:rgba(var(--ac-rgb),.07);transition:transform .4s var(--ease),background .3s,color .3s,border-color .3s}
+.ib:hover{border-color:var(--ac);color:var(--ac)}
+.ib:active{transform:scale(.88)}
 
 /* ================= GRAFIK MC ================= */
 #grafik{--mcg:var(--blue);--mcg-glow:rgba(var(--ac-rgb),.35)}
@@ -871,7 +808,7 @@ window.ACC_DEFS={zakzz:{h:355,s:84,l:47},yagami:{h:215,s:14,l:44},shinigami:{h:4
         <div class="footer-left">
             <div class="status-dot"></div>
             <div>
-                <div class="footer-status"> ZAKZZ PT VANZIX</div>
+                <div class="footer-status">DEVELOPER ZAKZZ PT VANZIX</div>
                 <div class="footer-credit">GGMP ZAKZZ</div>
             </div>
         </div>
@@ -1081,6 +1018,10 @@ function fpsMove(dx, dy) { FP.x = Math.min(100, Math.max(0, FP.x + dx)); FP.y = 
 function fpsSize(d) { FP.s = Math.min(3, Math.max(.6, +(FP.s + d).toFixed(2))); fpsApply(); }
 function fpsReset() { FP.x = 0; FP.y = 100; FP.s = 1; fpsApply(); }
 function fpsNative(real, on) {
+    if (window.GGMPFPS) {
+        try { if (real) window.GGMPFPS.toggleReal(on); else window.GGMPFPS.toggleFake(on); } catch (e) {}
+        return;
+    }
     const G = window.GGMP;
     if (!G) return;
     try {
@@ -1091,6 +1032,10 @@ function fpsNative(real, on) {
 }
 function fpsSwitch(cb) {
     const real = cb.id === 'toggle-fps-real';
+    if (window.GGMPFPS) {
+        if (real) toggleFPS(); else toggleFakeFPS();
+        return;
+    }
     const other = document.getElementById(real ? 'toggle-fps-fake' : 'toggle-fps-real');
     if (cb.checked) {
         if (other.checked) {
@@ -1104,6 +1049,99 @@ function fpsSwitch(cb) {
         fpsApply();
     } else fpsNative(real, false);
 }
+/* ================= 4. FPS NATIVE BRIDGE ================= */
+let fpsEnabled = false;
+let fakeFpsEnabled = false;
+
+function setFpsToggleUI(id, on) {
+    const cb = document.getElementById(id);
+    if (!cb) return;
+    cb.checked = on;
+    const act = cb.closest('.feature-action');
+    const l = act && act.querySelector('.toggle-label');
+    if (l) { l.textContent = on ? 'ON' : 'OFF'; l.style.color = on ? 'var(--blue)' : 'var(--text-muted)'; }
+}
+
+function refreshFpsControls() {
+    if (!window.GGMPFPS) return;
+    let mode = 'off';
+    try { mode = window.GGMPFPS.getMode(); } catch (e) {}
+    fpsEnabled = mode === 'real';
+    fakeFpsEnabled = mode === 'fake';
+
+    // Toggle di tab FPS
+    setFpsToggleUI('toggle-fps-real', fpsEnabled);
+    setFpsToggleUI('toggle-fps-fake', fakeFpsEnabled);
+
+    // Tombol/teks lama (jika ada di halaman)
+    const realBtn = document.getElementById('fps-toggle-btn');
+    const realValue = document.getElementById('fps-value');
+    const fakeBtn = document.getElementById('fake-fps-btn');
+    const fakeValue = document.getElementById('fake-fps-value');
+    if (realBtn) { realBtn.innerText = fpsEnabled ? 'ON' : 'OFF'; realBtn.classList.toggle('off', !fpsEnabled); }
+    if (realValue) realValue.innerText = fpsEnabled ? 'AKTIF' : 'OFF';
+    if (fakeBtn) { fakeBtn.innerText = fakeFpsEnabled ? 'ON' : 'OFF'; fakeBtn.classList.toggle('off', !fakeFpsEnabled); }
+    if (fakeValue) fakeValue.innerText = fakeFpsEnabled ? 'AKTIF' : 'OFF';
+
+    try { updateStatus(); } catch (e) {}
+}
+
+function toggleFPS() {
+  if (!window.GGMPFPS) {
+    showToast('Bridge FPS native belum terhubung');
+    refreshFpsControls();
+    return;
+  }
+
+  try {
+    const enable = window.GGMPFPS.getMode() !== 'real';
+    const ok = window.GGMPFPS.toggleReal(enable);
+
+    if (!ok) {
+      window.GGMPFPS.openOverlaySettings();
+      showToast('Izinkan tampil di atas aplikasi, lalu tekan ON lagi');
+      refreshFpsControls();
+      return;
+    }
+
+    refreshFpsControls();
+    showToast(enable ? 'Overlay FPS diaktifkan' : 'Overlay FPS dimatikan');
+  } catch (e) {
+    showToast('Bridge FPS belum siap');
+    refreshFpsControls();
+  }
+}
+
+function toggleFakeFPS() {
+  if (!window.GGMPFPS) {
+    showToast('Bridge FPS native belum terhubung');
+    refreshFpsControls();
+    return;
+  }
+
+  try {
+    const enable = window.GGMPFPS.getMode() !== 'fake';
+    const ok = window.GGMPFPS.toggleFake(enable);
+
+    if (!ok) {
+      window.GGMPFPS.openOverlaySettings();
+      showToast('Izinkan tampil di atas aplikasi, lalu tekan ON lagi');
+      refreshFpsControls();
+      return;
+    }
+
+    refreshFpsControls();
+    showToast(enable ? 'Mode tampilan diaktifkan' : 'Overlay FPS dimatikan');
+  } catch (e) {
+    showToast('Bridge FPS belum siap');
+    refreshFpsControls();
+  }
+}
+
+// Sinkronkan saat halaman siap & saat kembali dari pengaturan izin overlay
+window.addEventListener('load', refreshFpsControls);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshFpsControls(); });
+
 // ================= FUNGSI UI TOGGLE UMUM =================
 function toggleUI(checkbox) {
     const label = checkbox.closest('.feature-action').querySelector('.toggle-label');
