@@ -415,10 +415,10 @@ html[data-theme=shinigami]{--photo:var(--p3);--photo-pos:50% 8%;--photo-size:aut
 .loader-mark{font-size:0!important;width:96px;height:96px;padding:0!important;border-radius:50%;background:var(--photo) var(--photo-pos)/var(--photo-size) no-repeat;border:2px solid var(--blue)}
 .content-area::before{content:''!important;font-size:0;width:min(78vh,62vw);height:min(78vh,62vw);right:0;bottom:0;background:var(--photo) right bottom/contain no-repeat;opacity:.15}
 .spider-hang{display:none;position:absolute;top:0;z-index:4;flex-direction:column;align-items:center;transform-origin:50% 0;pointer-events:none;animation:spSwing 3.8s ease-in-out infinite alternate}
-.spider-hang .th{display:block;width:1px;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,120,130,.9))}
-.spider-hang .fa-spider{color:#ff2b3a;filter:drop-shadow(0 0 8px rgba(255,43,58,.85));margin-top:-2px}
-.sh1{left:86%}.sh1 .th{height:22vh}.sh1 .fa-spider{font-size:30px}
-.sh2{left:9%;animation-duration:4.6s;animation-direction:alternate-reverse}.sh2 .th{height:11vh}.sh2 .fa-spider{font-size:20px}
+.spider-hang .th{display:block;width:1px;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(209,212,217,.9))}
+.spider-hang .fa-futbol{color:#a6adb7;filter:drop-shadow(0 0 8px rgba(166,173,183,.85));margin-top:-2px}
+.sh1{left:86%}.sh1 .th{height:22vh}.sh1 .fa-futbol{font-size:30px}
+.sh2{left:9%;animation-duration:4.6s;animation-direction:alternate-reverse}.sh2 .th{height:11vh}.sh2 .fa-futbol{font-size:20px}
 @keyframes spSwing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 #loading-screen.opening .spider-hang{animation:none!important}
 html:not([data-theme=yagami]) #sky-wrap{display:none}
@@ -430,42 +430,46 @@ html:not([data-theme=yagami]) #sky-wrap{display:none}
 .tc-desc{font-size:11px;line-height:1.35;color:var(--text-muted)}
 .tc-on{display:none;align-self:flex-start;padding:2px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:1px;color:#fff;background:var(--blue)}
 .theme-card.on .tc-on{display:inline-block}
-html[data-theme=zakzz]{--ac-rgb:221,19,36;--ac3-rgb:237,53,69;--ac2:#8f0b19;--blue:#ff2b3a;--blue-glow:rgba(255,43,58,.45);--ink:#fff;--glow:255,43,58;--cv1:#3a0d14;--cv2:#14060a;--glass-bg:rgba(12,4,6,.9);--glass-border:rgba(226,29,48,.26);--card-bg:rgba(26,9,12,.8);--text-main:#fbf1f2;--text-muted:#c9a9ad;--bg-g:radial-gradient(1.6px 1.6px at 30px 50px,#fff 60%,transparent) 0 0/170px 170px,radial-gradient(1px 1px at 90px 120px,rgba(255,255,255,.8) 60%,transparent) 0 0/130px 130px,radial-gradient(1.2px 1.2px at 60px 20px,#ffb3b3 60%,transparent) 0 0/230px 230px,radial-gradient(1px 1px at 150px 180px,#ff8a8a 60%,transparent) 0 0/290px 290px,radial-gradient(ellipse at 18% 12%,rgba(170,10,30,.5) 0,transparent 48%) no-repeat,radial-gradient(ellipse at 85% 75%,rgba(120,5,22,.5) 0,transparent 52%) no-repeat,#050102}
-html[data-theme=zakzz] .fog{background:radial-gradient(ellipse at 30% 50%,rgba(226,29,48,.2),transparent 60%),radial-gradient(ellipse at 75% 40%,rgba(120,5,22,.2),transparent 55%)}
-html[data-theme=zakzz] .ptc{background:rgba(255,43,58,.9)}
-html[data-theme=zakzz] #loading-screen{background:radial-gradient(ellipse at 18% 10%,rgba(190,15,35,.5) 0,transparent 50%),radial-gradient(ellipse at 88% 82%,rgba(140,8,25,.55) 0,transparent 55%),radial-gradient(ellipse at 60% 40%,rgba(255,43,58,.14) 0,transparent 45%),radial-gradient(ellipse at 50% 50%,#050102 0,#000 75%)}
-html[data-theme=zakzz] #loading-screen::before{background:radial-gradient(1.8px 1.8px at 30px 50px,#fff 60%,transparent) 0 0/170px 170px,radial-gradient(1.2px 1.2px at 90px 120px,rgba(255,255,255,.9) 60%,transparent) 0 0/130px 130px,radial-gradient(1.4px 1.4px at 60px 20px,#ffb3b3 60%,transparent) 0 0/230px 230px,radial-gradient(1.2px 1.2px at 150px 180px,#ff8a8a 60%,transparent) 0 0/290px 290px}
-html[data-theme=zakzz] .shoot{background:linear-gradient(90deg,transparent,#ff8a92);box-shadow:0 0 8px 1px rgba(255,43,58,.8)}
-html[data-theme=zakzz] #loading-screen .loader-mark,html[data-theme=zakzz] #loading-screen .loader-title,html[data-theme=zakzz] .loader-mark,html[data-theme=zakzz] .loader-title{text-shadow:0 0 14px rgba(255,43,58,.85)!important}
-html[data-theme=zakzz] #loading-screen .loader-ring.r2{border-top-color:#ff2b3a}
-html[data-theme=zakzz] #loading-screen .loader-ring-inner{border-color:rgba(255,43,58,.5)}
-html[data-theme=zakzz] #loading-screen .loader-progress-fill,html[data-theme=zakzz] .loader-progress-fill,html[data-theme=zakzz] .x-meter i{background:linear-gradient(90deg,#7a0f1a,#ff2b3a,#ffb3ba);box-shadow:0 0 10px rgba(255,43,58,.8)}
-html[data-theme=zakzz] .dashboard{background:radial-gradient(ellipse at 8% 0%,rgba(190,15,35,.26) 0,transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(140,8,25,.28) 0,transparent 50%),linear-gradient(160deg,#150609 0%,#060203 60%,#0b0305 100%);border-color:rgba(226,29,48,.4);box-shadow:0 0 0 1px #000,0 0 36px rgba(226,29,48,.25),0 18px 60px rgba(0,0,0,.75)}
-html[data-theme=zakzz] .brand-icon{border-color:rgba(255,43,58,.7)!important;box-shadow:0 0 12px rgba(255,43,58,.4)}
-html[data-theme=zakzz] .nav-item.active{background:linear-gradient(135deg,#b3101f,#ff2b3a);border-color:transparent;color:#fff;box-shadow:0 0 16px rgba(255,43,58,.55)}
-html[data-theme=zakzz] .tbtn{background:conic-gradient(#120305,#7a0f1a,#ff2b3a,#ffb3ba,#ff2b3a,#7a0f1a,#120305);box-shadow:0 0 12px rgba(255,43,58,.4)}
-html[data-theme=zakzz] .monitor-card{box-shadow:inset 0 0 18px rgba(226,29,48,.07)}
-html[data-theme=zakzz] .feature-card:hover{background:rgba(40,12,17,.92)}
-html[data-theme=zakzz] .feature-icon{background:rgba(255,43,58,.14);color:#ff8a92}
-html[data-theme=zakzz] .slider{background:#240d11;border-color:#5a2128}
-html[data-theme=zakzz] .slider:before{background:#a8a090}
-html[data-theme=zakzz] input:checked+.slider{background:linear-gradient(90deg,#b3101f,#ff2b3a);border-color:#ff2b3a;box-shadow:0 0 10px rgba(255,43,58,.45)}
-html[data-theme=zakzz] input:checked+.slider:before{background:#fff}
-html[data-theme=zakzz] .x-meter{background:#100a0a}
-html[data-theme=zakzz] .mcg-prev{background:#0a0505}
-html[data-theme=zakzz] .tp-lig{--tr:linear-gradient(90deg,#7a0f1a,var(--ac),#ffb3ba)}
-html[data-theme=zakzz] .theme-pop{background:rgba(14,5,7,.97);box-shadow:0 10px 36px rgba(0,0,0,.7),0 0 22px var(--ac-glow)}
-html[data-theme=zakzz] #toast{background:#14080a;color:#fff;border:1px solid var(--ac)}
-html[data-theme=zakzz] .mark-pop{color:#fff;text-shadow:0 0 10px rgba(255,43,58,.9)}
-html[data-theme=zakzz] .jl-item{background:rgba(30,10,14,.85)}
-html[data-theme=zakzz] .jl-ch{background:#2a0c11}
-html[data-theme=zakzz] .jl-z{background:#0a0505}
-html[data-theme=zakzz] .theme-card.on{border-color:#ff2b3a;box-shadow:0 0 16px rgba(255,43,58,.45)}
+html[data-theme=zakzz]{--ac-rgb:135,144,156;--ac3-rgb:162,169,179;--ac2:#454c55;--blue:#a6adb7;--blue-glow:rgba(166,173,183,.45);--ink:#ffffff;--glow:166,173,183;--cv1:#212326;--cv2:#0c0d0e;--glass-bg:rgba(7,8,9,.9);--glass-border:rgba(143,151,163,.26);--card-bg:rgba(16,17,19,.8);--text-main:#f1f3f6;--text-muted:#a9afb8;--bg-g:radial-gradient(1.6px 1.6px at 30px 50px,#ffffff 60%,transparent) 0 0/170px 170px,radial-gradient(1px 1px at 90px 120px,rgba(255,255,255,.8) 60%,transparent) 0 0/130px 130px,radial-gradient(1.2px 1.2px at 60px 20px,#dde0e3 60%,transparent) 0 0/230px 230px,radial-gradient(1px 1px at 150px 180px,#dbdde1 60%,transparent) 0 0/290px 290px,radial-gradient(ellipse at 18% 12%,rgba(104,114,127,.5) 0,transparent 48%) no-repeat,radial-gradient(ellipse at 85% 75%,rgba(56,61,69,.5) 0,transparent 52%) no-repeat,#030303}
+html[data-theme=zakzz] .fog{background:radial-gradient(ellipse at 30% 50%,rgba(143,151,163,.2),transparent 60%),radial-gradient(ellipse at 75% 40%,rgba(56,61,69,.2),transparent 55%)}
+html[data-theme=zakzz] .ptc{background:rgba(166,173,183,.9)}
+html[data-theme=zakzz] #loading-screen{background:radial-gradient(ellipse at 18% 10%,rgba(115,126,141,.5) 0,transparent 50%),radial-gradient(ellipse at 88% 82%,rgba(67,73,81,.55) 0,transparent 55%),radial-gradient(ellipse at 60% 40%,rgba(166,173,183,.14) 0,transparent 45%),radial-gradient(ellipse at 50% 50%,#030303 0,#000000 75%)}
+html[data-theme=zakzz] #loading-screen::before{background:radial-gradient(1.8px 1.8px at 30px 50px,#ffffff 60%,transparent) 0 0/170px 170px,radial-gradient(1.2px 1.2px at 90px 120px,rgba(255,255,255,.9) 60%,transparent) 0 0/130px 130px,radial-gradient(1.4px 1.4px at 60px 20px,#dde0e3 60%,transparent) 0 0/230px 230px,radial-gradient(1.2px 1.2px at 150px 180px,#dbdde1 60%,transparent) 0 0/290px 290px}
+html[data-theme=zakzz] .shoot{background:linear-gradient(90deg,transparent,#dbdde1);box-shadow:0 0 8px 1px rgba(166,173,183,.8)}
+html[data-theme=zakzz] #loading-screen .loader-mark,html[data-theme=zakzz] #loading-screen .loader-title,html[data-theme=zakzz] .loader-mark,html[data-theme=zakzz] .loader-title{text-shadow:0 0 14px rgba(166,173,183,.85)!important}
+html[data-theme=zakzz] #loading-screen .loader-ring.r2{border-top-color:#a6adb7}
+html[data-theme=zakzz] #loading-screen .loader-ring-inner{border-color:rgba(166,173,183,.5)}
+html[data-theme=zakzz] #loading-screen .loader-progress-fill,html[data-theme=zakzz] .loader-progress-fill,html[data-theme=zakzz] .x-meter i{background:linear-gradient(90deg,#3e434b,#a6adb7,#dde0e3);box-shadow:0 0 10px rgba(166,173,183,.8)}
+html[data-theme=zakzz] .dashboard{background:radial-gradient(ellipse at 8% 0%,rgba(115,126,141,.26) 0,transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(67,73,81,.28) 0,transparent 50%),linear-gradient(160deg,#0c0d0f 0%,#040404 60%,#060708 100%);border-color:rgba(143,151,163,.4);box-shadow:0 0 0 1px #000000,0 0 36px rgba(143,151,163,.25),0 18px 60px rgba(0,0,0,.75)}
+html[data-theme=zakzz] .brand-icon{border-color:rgba(166,173,183,.7)!important;box-shadow:0 0 12px rgba(166,173,183,.4)}
+html[data-theme=zakzz] .nav-item.active{background:linear-gradient(135deg,#6f7987,#a6adb7);border-color:transparent;color:#ffffff;box-shadow:0 0 16px rgba(166,173,183,.55)}
+html[data-theme=zakzz] .tbtn{background:conic-gradient(#0a0a0b,#3e434b,#a6adb7,#dde0e3,#a6adb7,#3e434b,#0a0a0b);box-shadow:0 0 12px rgba(166,173,183,.4)}
+html[data-theme=zakzz] .monitor-card{box-shadow:inset 0 0 18px rgba(143,151,163,.07)}
+html[data-theme=zakzz] .feature-card:hover{background:rgba(24,26,28,.92)}
+html[data-theme=zakzz] .feature-icon{background:rgba(166,173,183,.14);color:#dbdde1}
+html[data-theme=zakzz] .slider{background:#17181a;border-color:#373c44}
+html[data-theme=zakzz] .slider:before{background:#929aa6}
+html[data-theme=zakzz] input:checked+.slider{background:linear-gradient(90deg,#6f7987,#a6adb7);border-color:#a6adb7;box-shadow:0 0 10px rgba(166,173,183,.45)}
+html[data-theme=zakzz] input:checked+.slider:before{background:#ffffff}
+html[data-theme=zakzz] .x-meter{background:#0c0d0e}
+html[data-theme=zakzz] .mcg-prev{background:#070708}
+html[data-theme=zakzz] .tp-lig{--tr:linear-gradient(90deg,#3e434b,var(--ac),#dde0e3)}
+html[data-theme=zakzz] .theme-pop{background:rgba(9,9,10,.97);box-shadow:0 10px 36px rgba(0,0,0,.7),0 0 22px var(--ac-glow)}
+html[data-theme=zakzz] #toast{background:#0d0e0f;color:#ffffff;border:1px solid var(--ac)}
+html[data-theme=zakzz] .mark-pop{color:#ffffff;text-shadow:0 0 10px rgba(166,173,183,.9)}
+html[data-theme=zakzz] .jl-item{background:rgba(18,20,22,.85)}
+html[data-theme=zakzz] .jl-ch{background:#191b1d}
+html[data-theme=zakzz] .jl-z{background:#070708}
+html[data-theme=zakzz] .theme-card.on{border-color:#a6adb7;box-shadow:0 0 16px rgba(166,173,183,.45)}
 html[data-theme=zakzz] .spider-hang{display:flex}
-html[data-theme=zakzz] #loading-screen::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cg transform=%22%22 fill=%22none%22 stroke=%22%23ff2b3a%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 opacity=%22.55%22%3E%3Cpath d=%22M0 0L200.0 0.0M0 0L190.2 61.8M0 0L161.8 117.6M0 0L117.6 161.8M0 0L61.8 190.2M0 0L0.0 200.0M38.0 0.0Q31.1 4.9 36.1 11.7M36.1 11.7Q28.1 14.3 30.7 22.3M30.7 22.3Q22.3 22.3 22.3 30.7M22.3 30.7Q14.3 28.1 11.7 36.1M11.7 36.1Q4.9 31.1 0.0 38.0M76.0 0.0Q62.3 9.9 72.3 23.5M72.3 23.5Q56.2 28.6 61.5 44.7M61.5 44.7Q44.6 44.6 44.7 61.5M44.7 61.5Q28.6 56.2 23.5 72.3M23.5 72.3Q9.9 62.3 0.0 76.0M114.0 0.0Q93.4 14.8 108.4 35.2M108.4 35.2Q84.3 42.9 92.2 67.0M92.2 67.0Q66.9 66.9 67.0 92.2M67.0 92.2Q42.9 84.3 35.2 108.4M35.2 108.4Q14.8 93.4 0.0 114.0M152.0 0.0Q124.6 19.7 144.6 47.0M144.6 47.0Q112.4 57.3 123.0 89.3M123.0 89.3Q89.2 89.2 89.3 123.0M89.3 123.0Q57.3 112.4 47.0 144.6M47.0 144.6Q19.7 124.6 0.0 152.0M190.0 0.0Q155.7 24.7 180.7 58.7M180.7 58.7Q140.5 71.6 153.7 111.7M153.7 111.7Q111.5 111.5 111.7 153.7M111.7 153.7Q71.6 140.5 58.7 180.7M58.7 180.7Q24.7 155.7 0.0 190.0%22/%3E%3C/g%3E%3C/svg%3E") left top/min(52vmin,300px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cg transform=%22translate(200 200) scale(-1 -1)%22 fill=%22none%22 stroke=%22%23ff2b3a%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 opacity=%22.55%22%3E%3Cpath d=%22M0 0L200.0 0.0M0 0L190.2 61.8M0 0L161.8 117.6M0 0L117.6 161.8M0 0L61.8 190.2M0 0L0.0 200.0M38.0 0.0Q31.1 4.9 36.1 11.7M36.1 11.7Q28.1 14.3 30.7 22.3M30.7 22.3Q22.3 22.3 22.3 30.7M22.3 30.7Q14.3 28.1 11.7 36.1M11.7 36.1Q4.9 31.1 0.0 38.0M76.0 0.0Q62.3 9.9 72.3 23.5M72.3 23.5Q56.2 28.6 61.5 44.7M61.5 44.7Q44.6 44.6 44.7 61.5M44.7 61.5Q28.6 56.2 23.5 72.3M23.5 72.3Q9.9 62.3 0.0 76.0M114.0 0.0Q93.4 14.8 108.4 35.2M108.4 35.2Q84.3 42.9 92.2 67.0M92.2 67.0Q66.9 66.9 67.0 92.2M67.0 92.2Q42.9 84.3 35.2 108.4M35.2 108.4Q14.8 93.4 0.0 114.0M152.0 0.0Q124.6 19.7 144.6 47.0M144.6 47.0Q112.4 57.3 123.0 89.3M123.0 89.3Q89.2 89.2 89.3 123.0M89.3 123.0Q57.3 112.4 47.0 144.6M47.0 144.6Q19.7 124.6 0.0 152.0M190.0 0.0Q155.7 24.7 180.7 58.7M180.7 58.7Q140.5 71.6 153.7 111.7M153.7 111.7Q111.5 111.5 111.7 153.7M111.7 153.7Q71.6 140.5 58.7 180.7M58.7 180.7Q24.7 155.7 0.0 190.0%22/%3E%3C/g%3E%3C/svg%3E") right bottom/min(52vmin,300px) no-repeat}
+html[data-theme=zakzz] #loading-screen::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cg transform=%22%22 fill=%22none%22 stroke=%22%23aab3bf%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22 opacity=%22.5%22%3E%3Cpath d=%22M26.0 -15.0L26.0 15.0L0.0 30.0L-26.0 15.0L-26.0 -15.0L-0.0 -30.0ZM77.9 -15.0L77.9 15.0L52.0 30.0L26.0 15.0L26.0 -15.0L52.0 -30.0ZM129.9 -15.0L129.9 15.0L103.9 30.0L77.9 15.0L77.9 -15.0L103.9 -30.0ZM181.9 -15.0L181.9 15.0L155.9 30.0L129.9 15.0L129.9 -15.0L155.9 -30.0ZM52.0 30.0L52.0 60.0L26.0 75.0L-0.0 60.0L0.0 30.0L26.0 15.0ZM103.9 30.0L103.9 60.0L77.9 75.0L52.0 60.0L52.0 30.0L77.9 15.0ZM155.9 30.0L155.9 60.0L129.9 75.0L103.9 60.0L103.9 30.0L129.9 15.0ZM26.0 75.0L26.0 105.0L0.0 120.0L-26.0 105.0L-26.0 75.0L-0.0 60.0ZM77.9 75.0L77.9 105.0L52.0 120.0L26.0 105.0L26.0 75.0L52.0 60.0ZM129.9 75.0L129.9 105.0L103.9 120.0L77.9 105.0L77.9 75.0L103.9 60.0ZM52.0 120.0L52.0 150.0L26.0 165.0L-0.0 150.0L0.0 120.0L26.0 105.0ZM103.9 120.0L103.9 150.0L77.9 165.0L52.0 150.0L52.0 120.0L77.9 105.0Z%22/%3E%3C/g%3E%3C/svg%3E") left top/min(52vmin,300px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cg transform=%22translate(200 200) scale(-1 -1)%22 fill=%22none%22 stroke=%22%23aab3bf%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22 opacity=%22.5%22%3E%3Cpath d=%22M26.0 -15.0L26.0 15.0L0.0 30.0L-26.0 15.0L-26.0 -15.0L-0.0 -30.0ZM77.9 -15.0L77.9 15.0L52.0 30.0L26.0 15.0L26.0 -15.0L52.0 -30.0ZM129.9 -15.0L129.9 15.0L103.9 30.0L77.9 15.0L77.9 -15.0L103.9 -30.0ZM181.9 -15.0L181.9 15.0L155.9 30.0L129.9 15.0L129.9 -15.0L155.9 -30.0ZM52.0 30.0L52.0 60.0L26.0 75.0L-0.0 60.0L0.0 30.0L26.0 15.0ZM103.9 30.0L103.9 60.0L77.9 75.0L52.0 60.0L52.0 30.0L77.9 15.0ZM155.9 30.0L155.9 60.0L129.9 75.0L103.9 60.0L103.9 30.0L129.9 15.0ZM26.0 75.0L26.0 105.0L0.0 120.0L-26.0 105.0L-26.0 75.0L-0.0 60.0ZM77.9 75.0L77.9 105.0L52.0 120.0L26.0 105.0L26.0 75.0L52.0 60.0ZM129.9 75.0L129.9 105.0L103.9 120.0L77.9 105.0L77.9 75.0L103.9 60.0ZM52.0 120.0L52.0 150.0L26.0 165.0L-0.0 150.0L0.0 120.0L26.0 105.0ZM103.9 120.0L103.9 150.0L77.9 165.0L52.0 150.0L52.0 120.0L77.9 105.0Z%22/%3E%3C/g%3E%3C/svg%3E") right bottom/min(52vmin,300px) no-repeat}
 html[data-theme=zakzz] .dashboard::before,html[data-theme=zakzz] .dashboard::after{content:'';position:absolute;z-index:0;width:min(34vmin,210px);height:min(34vmin,210px);pointer-events:none;background-size:100% 100%;background-repeat:no-repeat}
-html[data-theme=zakzz] .dashboard::before{top:0;right:0;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cg transform=%22translate(200 0) scale(-1 1)%22 fill=%22none%22 stroke=%22%23ff2b3a%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 opacity=%22.55%22%3E%3Cpath d=%22M0 0L200.0 0.0M0 0L190.2 61.8M0 0L161.8 117.6M0 0L117.6 161.8M0 0L61.8 190.2M0 0L0.0 200.0M38.0 0.0Q31.1 4.9 36.1 11.7M36.1 11.7Q28.1 14.3 30.7 22.3M30.7 22.3Q22.3 22.3 22.3 30.7M22.3 30.7Q14.3 28.1 11.7 36.1M11.7 36.1Q4.9 31.1 0.0 38.0M76.0 0.0Q62.3 9.9 72.3 23.5M72.3 23.5Q56.2 28.6 61.5 44.7M61.5 44.7Q44.6 44.6 44.7 61.5M44.7 61.5Q28.6 56.2 23.5 72.3M23.5 72.3Q9.9 62.3 0.0 76.0M114.0 0.0Q93.4 14.8 108.4 35.2M108.4 35.2Q84.3 42.9 92.2 67.0M92.2 67.0Q66.9 66.9 67.0 92.2M67.0 92.2Q42.9 84.3 35.2 108.4M35.2 108.4Q14.8 93.4 0.0 114.0M152.0 0.0Q124.6 19.7 144.6 47.0M144.6 47.0Q112.4 57.3 123.0 89.3M123.0 89.3Q89.2 89.2 89.3 123.0M89.3 123.0Q57.3 112.4 47.0 144.6M47.0 144.6Q19.7 124.6 0.0 152.0M190.0 0.0Q155.7 24.7 180.7 58.7M180.7 58.7Q140.5 71.6 153.7 111.7M153.7 111.7Q111.5 111.5 111.7 153.7M111.7 153.7Q71.6 140.5 58.7 180.7M58.7 180.7Q24.7 155.7 0.0 190.0%22/%3E%3C/g%3E%3C/svg%3E")}
-html[data-theme=zakzz] .dashboard::after{bottom:0;left:0;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cg transform=%22translate(0 200) scale(1 -1)%22 fill=%22none%22 stroke=%22%23ff2b3a%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 opacity=%22.55%22%3E%3Cpath d=%22M0 0L200.0 0.0M0 0L190.2 61.8M0 0L161.8 117.6M0 0L117.6 161.8M0 0L61.8 190.2M0 0L0.0 200.0M38.0 0.0Q31.1 4.9 36.1 11.7M36.1 11.7Q28.1 14.3 30.7 22.3M30.7 22.3Q22.3 22.3 22.3 30.7M22.3 30.7Q14.3 28.1 11.7 36.1M11.7 36.1Q4.9 31.1 0.0 38.0M76.0 0.0Q62.3 9.9 72.3 23.5M72.3 23.5Q56.2 28.6 61.5 44.7M61.5 44.7Q44.6 44.6 44.7 61.5M44.7 61.5Q28.6 56.2 23.5 72.3M23.5 72.3Q9.9 62.3 0.0 76.0M114.0 0.0Q93.4 14.8 108.4 35.2M108.4 35.2Q84.3 42.9 92.2 67.0M92.2 67.0Q66.9 66.9 67.0 92.2M67.0 92.2Q42.9 84.3 35.2 108.4M35.2 108.4Q14.8 93.4 0.0 114.0M152.0 0.0Q124.6 19.7 144.6 47.0M144.6 47.0Q112.4 57.3 123.0 89.3M123.0 89.3Q89.2 89.2 89.3 123.0M89.3 123.0Q57.3 112.4 47.0 144.6M47.0 144.6Q19.7 124.6 0.0 152.0M190.0 0.0Q155.7 24.7 180.7 58.7M180.7 58.7Q140.5 71.6 153.7 111.7M153.7 111.7Q111.5 111.5 111.7 153.7M111.7 153.7Q71.6 140.5 58.7 180.7M58.7 180.7Q24.7 155.7 0.0 190.0%22/%3E%3C/g%3E%3C/svg%3E")}
+html[data-theme=zakzz] .dashboard::before{top:0;right:0;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cg transform=%22translate(200 0) scale(-1 1)%22 fill=%22none%22 stroke=%22%23aab3bf%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22 opacity=%22.5%22%3E%3Cpath d=%22M26.0 -15.0L26.0 15.0L0.0 30.0L-26.0 15.0L-26.0 -15.0L-0.0 -30.0ZM77.9 -15.0L77.9 15.0L52.0 30.0L26.0 15.0L26.0 -15.0L52.0 -30.0ZM129.9 -15.0L129.9 15.0L103.9 30.0L77.9 15.0L77.9 -15.0L103.9 -30.0ZM181.9 -15.0L181.9 15.0L155.9 30.0L129.9 15.0L129.9 -15.0L155.9 -30.0ZM52.0 30.0L52.0 60.0L26.0 75.0L-0.0 60.0L0.0 30.0L26.0 15.0ZM103.9 30.0L103.9 60.0L77.9 75.0L52.0 60.0L52.0 30.0L77.9 15.0ZM155.9 30.0L155.9 60.0L129.9 75.0L103.9 60.0L103.9 30.0L129.9 15.0ZM26.0 75.0L26.0 105.0L0.0 120.0L-26.0 105.0L-26.0 75.0L-0.0 60.0ZM77.9 75.0L77.9 105.0L52.0 120.0L26.0 105.0L26.0 75.0L52.0 60.0ZM129.9 75.0L129.9 105.0L103.9 120.0L77.9 105.0L77.9 75.0L103.9 60.0ZM52.0 120.0L52.0 150.0L26.0 165.0L-0.0 150.0L0.0 120.0L26.0 105.0ZM103.9 120.0L103.9 150.0L77.9 165.0L52.0 150.0L52.0 120.0L77.9 105.0Z%22/%3E%3C/g%3E%3C/svg%3E")}
+html[data-theme=zakzz] .dashboard::after{bottom:0;left:0;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cg transform=%22translate(0 200) scale(1 -1)%22 fill=%22none%22 stroke=%22%23aab3bf%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22 opacity=%22.5%22%3E%3Cpath d=%22M26.0 -15.0L26.0 15.0L0.0 30.0L-26.0 15.0L-26.0 -15.0L-0.0 -30.0ZM77.9 -15.0L77.9 15.0L52.0 30.0L26.0 15.0L26.0 -15.0L52.0 -30.0ZM129.9 -15.0L129.9 15.0L103.9 30.0L77.9 15.0L77.9 -15.0L103.9 -30.0ZM181.9 -15.0L181.9 15.0L155.9 30.0L129.9 15.0L129.9 -15.0L155.9 -30.0ZM52.0 30.0L52.0 60.0L26.0 75.0L-0.0 60.0L0.0 30.0L26.0 15.0ZM103.9 30.0L103.9 60.0L77.9 75.0L52.0 60.0L52.0 30.0L77.9 15.0ZM155.9 30.0L155.9 60.0L129.9 75.0L103.9 60.0L103.9 30.0L129.9 15.0ZM26.0 75.0L26.0 105.0L0.0 120.0L-26.0 105.0L-26.0 75.0L-0.0 60.0ZM77.9 75.0L77.9 105.0L52.0 120.0L26.0 105.0L26.0 75.0L52.0 60.0ZM129.9 75.0L129.9 105.0L103.9 120.0L77.9 105.0L77.9 75.0L103.9 60.0ZM52.0 120.0L52.0 150.0L26.0 165.0L-0.0 150.0L0.0 120.0L26.0 105.0ZM103.9 120.0L103.9 150.0L77.9 165.0L52.0 150.0L52.0 120.0L77.9 105.0Z%22/%3E%3C/g%3E%3C/svg%3E")}
+/* ===== TEMA 1: BLUE LOCK (abu-abu) ===== */
+html[data-theme=zakzz] .brand-icon,html[data-theme=zakzz] .loader-mark,html[data-theme=zakzz] .content-area::before,.theme-card[data-theme=zakzz] .tc-img{filter:grayscale(1) contrast(1.08)}
+html[data-theme=zakzz] .spider-hang .fa-futbol{animation:ballSpin 6s linear infinite}
+@keyframes ballSpin{to{transform:rotate(360deg)}}
 html[data-theme=shinigami]{--ac-rgb:228,174,37;--ac3-rgb:234,191,83;--ac2:#7a5a0c;--blue:#f0c230;--blue-glow:rgba(240,194,48,.45);--ink:#fff;--glow:240,194,48;--cv1:#2a2412;--cv2:#0c0a06;--glass-bg:rgba(12,4,6,.9);--glass-border:rgba(212,168,46,.28);--card-bg:rgba(24,20,10,.8);--text-main:#f6f1e0;--text-muted:#bdb49a;--bg-g:radial-gradient(1.6px 1.6px at 30px 50px,#fff 60%,transparent) 0 0/170px 170px,radial-gradient(1px 1px at 90px 120px,rgba(255,255,255,.8) 60%,transparent) 0 0/130px 130px,radial-gradient(1.2px 1.2px at 60px 20px,#ffe9a8 60%,transparent) 0 0/230px 230px,radial-gradient(1px 1px at 150px 180px,#ffd166 60%,transparent) 0 0/290px 290px,radial-gradient(ellipse at 18% 12%,rgba(150,110,15,.5) 0,transparent 48%) no-repeat,radial-gradient(ellipse at 85% 75%,rgba(90,62,6,.5) 0,transparent 52%) no-repeat,#040302}
 html[data-theme=shinigami] .fog{background:radial-gradient(ellipse at 30% 50%,rgba(212,168,46,.2),transparent 60%),radial-gradient(ellipse at 75% 40%,rgba(90,62,6,.2),transparent 55%)}
 html[data-theme=shinigami] .ptc{background:rgba(240,194,48,.9)}
@@ -598,30 +602,10 @@ label.tool-btn{cursor:pointer}
 #music .mp-ctrl .ib.play:hover,.mp-mini .ib.play:hover{color:#fff}
 .mp-mini .ib.play{width:38px;height:38px;font-size:14px}
 
-
-/* ===== TOMBOL SKIP + INFO ZAKZZ ===== */
-.ld-skip{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:6;display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;cursor:pointer;font-family:var(--f-case);font-size:13px;font-weight:700;letter-spacing:2px;color:#fff;background:rgba(0,0,0,.6);border:1px solid var(--blue);box-shadow:0 0 12px var(--blue-glow);touch-action:manipulation;transition:transform .25s var(--ease),background .25s}
-.ld-skip:active{transform:scale(.92);background:var(--blue)}
-.ld-skip i{font-size:12px}
-#loading-screen.opening .ld-skip{display:none}
-#zk-info{position:fixed;inset:0;z-index:999990;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.84);opacity:0;will-change:opacity;transition:opacity .5s ease}
-#zk-info.on{display:flex}
-#zk-info.show{opacity:1}
-.zk-card{display:flex;align-items:center;gap:18px;width:min(560px,100%);max-height:92dvh;overflow-y:auto;padding:20px;border-radius:16px;color:#fff;background:linear-gradient(160deg,rgba(20,8,14,.94),rgba(6,6,12,.96));border:1px solid var(--blue);box-shadow:0 0 0 1px #000,0 0 28px var(--blue-glow),0 18px 60px rgba(0,0,0,.7);transform:translate3d(0,14px,0) scale(.97);will-change:transform;transition:transform .7s var(--ease)}
-#zk-info.show .zk-card{transform:translate3d(0,0,0)}
-.zk-btn,.ld-skip{-webkit-user-select:none;user-select:none}
-body.zk-open .atmos *,body.zk-open .bg-particles *{animation-play-state:paused!important}
-.zk-photo{flex:0 0 auto;width:150px;height:150px;border-radius:14px;background:var(--p1) center/cover no-repeat;border:2px solid var(--blue);box-shadow:0 0 18px var(--blue-glow)}
-.zk-body{min-width:0;display:flex;flex-direction:column;gap:10px}
-.zk-title{font-family:var(--f-case);font-size:22px;font-weight:700;letter-spacing:3px;text-shadow:0 0 14px var(--blue-glow)}
-.zk-text{font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.92)}
-.zk-btn{touch-action:manipulation;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border:0;border-radius:999px;cursor:pointer;font-family:var(--f-case);font-size:13px;font-weight:700;letter-spacing:2px;color:#fff;background:var(--blue);box-shadow:0 0 14px var(--blue-glow);transition:transform .25s var(--ease)}
-.zk-btn:active{transform:scale(.94)}
-@media (max-width:520px){.zk-card{flex-direction:column;text-align:center}.zk-body{align-items:center}.zk-btn{align-self:center}.zk-photo{width:130px;height:130px}}
 </style>
 <script>
 (function(){var M={zakzz:'dark',yagami:'light',shinigami:'dark'},t='zakzz';try{t=localStorage.getItem('ggmpTheme')||'zakzz'}catch(e){}if(!M[t])t='zakzz';var h=document.documentElement;h.dataset.theme=t;h.dataset.mode=M[t];window.GTHEME=t;
-window.ACC_DEFS={zakzz:{h:355,s:84,l:47},yagami:{h:215,s:14,l:44},shinigami:{h:43,s:78,l:52}};})();
+window.ACC_DEFS={zakzz:{h:214,s:10,l:57},yagami:{h:215,s:14,l:44},shinigami:{h:43,s:78,l:52}};})();
 </script>
 <script>
 (function () {
@@ -652,11 +636,10 @@ window.ACC_DEFS={zakzz:{h:355,s:84,l:47},yagami:{h:215,s:14,l:44},shinigami:{h:4
 <body>
 
 <div id="loading-screen">
-    <button type="button" class="ld-skip" onclick="window.skipLoading&&window.skipLoading()" aria-label="Lewati loading">SKIP <i class="fa-solid fa-forward"></i></button>
     <i class="shoot" style="--t:8%;--l:10%;--d:0s"></i><i class="shoot" style="--t:22%;--l:55%;--d:1.4s"></i><i class="shoot" style="--t:5%;--l:75%;--d:2.6s"></i><i class="shoot" style="--t:40%;--l:20%;--d:3.5s"></i>
     <div class="ld-scene">
-        <div class="spider-hang sh1" aria-hidden="true"><i class="th"></i><i class="fa-solid fa-spider"></i></div>
-        <div class="spider-hang sh2" aria-hidden="true"><i class="th"></i><i class="fa-solid fa-spider"></i></div>
+        <div class="spider-hang sh1" aria-hidden="true"><i class="th"></i><i class="fa-solid fa-futbol"></i></div>
+        <div class="spider-hang sh2" aria-hidden="true"><i class="th"></i><i class="fa-solid fa-futbol"></i></div>
         <div class="lw" aria-hidden="true">Z</div>
         <div class="ld-particles" id="ld-particles"></div>
         <div class="ld-center">
@@ -668,17 +651,6 @@ window.ACC_DEFS={zakzz:{h:355,s:84,l:47},yagami:{h:215,s:14,l:44},shinigami:{h:4
             <div class="loader-subtitle js-status">MEMUAT...</div>
             <div class="loader-progress-track"><div class="loader-progress-fill js-fill"></div></div>
             <div class="loader-percentage js-pct">0%</div>
-        </div>
-    </div>
-</div>
-
-<div id="zk-info" role="dialog" aria-modal="true" aria-labelledby="zk-title">
-    <div class="zk-card">
-        <div class="zk-photo" role="img" aria-label="Foto ZAKZZ"></div>
-        <div class="zk-body">
-            <div class="zk-title" id="zk-title">INFO ZAKZZ &#11015;</div>
-            <div class="zk-text">Zakzz adalah salah satu PT dari VANZIX dan dia juga open custom dll dan dia ngecustom ggmp hanya untuk senang senang dan menambah iq terimakasih.</div>
-            <button type="button" class="zk-btn" onclick="closeZkInfo()">LANJUT <i class="fa-solid fa-arrow-right"></i></button>
         </div>
     </div>
 </div>
@@ -918,7 +890,7 @@ window.ACC_DEFS={zakzz:{h:355,s:84,l:47},yagami:{h:215,s:14,l:44},shinigami:{h:4
             <div id="tema" class="tab-pane">
                 <div class="status-panel"><h3>Pilih Tema</h3><p>Ganti warna, latar, dan foto karakter menu. Pilihan tersimpan otomatis.</p></div>
                 <div class="features-grid">
-                    <button type="button" class="theme-card" data-theme="zakzz" onclick="setTheme('zakzz')"><span class="tc-img" style="background-image:var(--p1);background-position:center 30%"></span><span class="tc-name">TEMA 1 · ZAKZZ</span><span class="tc-desc">Merah api di atas hitam, jaring dan laba-laba merah.</span><span class="tc-on">AKTIF</span></button>
+                    <button type="button" class="theme-card" data-theme="zakzz" onclick="setTheme('zakzz')"><span class="tc-img" style="background-image:var(--p1);background-position:center 30%"></span><span class="tc-name">TEMA 1 · BLUE LOCK</span><span class="tc-desc">Abu-abu baja di atas hitam, bola dan pola heksagon ala Blue Lock.</span><span class="tc-on">AKTIF</span></button>
                     <button type="button" class="theme-card" data-theme="yagami" onclick="setTheme('yagami')"><span class="tc-img" style="background-image:var(--p2);background-position:55% 35%"></span><span class="tc-name">TEMA 2 · LIGHT YAGAMI</span><span class="tc-desc">Putih dan silver bersih dengan aksen biru dingin.</span><span class="tc-on">AKTIF</span></button>
                     <button type="button" class="theme-card" data-theme="shinigami" onclick="setTheme('shinigami')"><span class="tc-img" style="background-image:var(--p3);background-position:50% 15%"></span><span class="tc-name">TEMA 3 · SHINIGAMI</span><span class="tc-desc">Hitam pekat dengan emas, nuansa Ryuk.</span><span class="tc-on">AKTIF</span></button>
                 </div>
@@ -1072,7 +1044,7 @@ makeParticles('ld-particles', 8);
 makeParticles('bg-particles', 6);
 
 const LOAD_MSGS = {
-    zakzz: [[0,'MENENUN JARING...'],[20,'MEMASANG BENANG...'],[45,'MENGUNCI TARGET...'],[70,'MENYEMPURNAKAN JARING...'],[90,'HAMPIR SELESAI...'],[100,'JARING TERPASANG.']],
+    zakzz: [[0,'MASUK BLUE LOCK...'],[20,'MEMBANGKITKAN EGO...'],[45,'MENGASAH INSTING GOL...'],[70,'MENYINGKIRKAN LAWAN...'],[90,'HAMPIR SELESAI...'],[100,'STRIKER TERBAIK LAHIR.']],
     yagami: [[0,'MEMBUKA DEATH NOTE...'],[20,'MENULIS NAMA...'],[45,'MENYUSUN RENCANA...'],[70,'MENYEMPURNAKAN LANGKAH...'],[90,'HAMPIR SELESAI...'],[100,'SESUAI RENCANA.']],
     shinigami: [[0,'MENCARI APEL...'],[20,'MEMANGGIL SHINIGAMI...'],[45,'MEMBUKA DUNIA SHINIGAMI...'],[70,'MENYIAPKAN CATATAN...'],[90,'HAMPIR SELESAI...'],[100,'RYUK TERSENYUM.']]
 };
@@ -1090,38 +1062,15 @@ function setLoadStatus(p) {
 let loadProgress = 0;
 let loadInterval;
 
-function showZkInfo() {
-    const m = document.getElementById('zk-info');
-    if (!m) return;
-    document.body.classList.add('zk-open');
-    m.classList.add('on');
-    void m.offsetHeight;
-    requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add('show')));
-}
-function closeZkInfo() {
-    const m = document.getElementById('zk-info');
-    if (!m) return;
-    m.classList.remove('show');
-    setTimeout(() => { m.classList.remove('on'); document.body.classList.remove('zk-open'); }, 520);
-}
-
 function startLoading() {
     const fill = document.querySelector('.js-fill'), pct = document.querySelector('.js-pct');
     const ls = document.getElementById('loading-screen');
     const t0 = performance.now(), dur = 3000;
-    let last = -1, opened = false, skipped = false;
-    window.skipLoading = function() {
-        if (opened) return;
-        skipped = true;
-        fill.style.transform = 'scaleX(1)';
-        pct.textContent = '100%';
-        setLoadStatus(100);
-        openGate();
-    };
+    let last = -1;
     function zOpen(done) {
         const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2;
         const Z = [[-38,-40],[38,-40],[38,-26],[-10,26],[38,26],[38,40],[-38,40],[-38,26],[10,-26],[-38,-26]];
-        const sEnd = (W * 0.734 + H * 0.678) / 20.6 * 1.08, sStart = 0.6, d = 1300, z0 = performance.now();
+        const sEnd = (W * 0.734 + H * 0.678) / 20.6 * 1.08, sStart = 0.6, d = 1100, z0 = performance.now();
         function frame(now) {
             const t = Math.min(1, (now - z0) / d), e = t * t * (3 - 2 * t) * 0.35 + t * t * t * 0.65;
             const sc = sStart + (sEnd - sStart) * e;
@@ -1133,8 +1082,6 @@ function startLoading() {
         requestAnimationFrame(frame);
     }
     function openGate() {
-        if (opened) return;
-        opened = true;
         ls.classList.add('opening');
         document.body.classList.add('ready', 'settled');
         const dash = document.getElementById('dashboard-container');
@@ -1145,14 +1092,12 @@ function startLoading() {
         ls.classList.add('open');
         zOpen(() => {
             ls.style.display = 'none';
-            setTimeout(showZkInfo, 150);
             document.getElementById('dashboard-container').classList.add('settled-done');
             updateStatus();
             setInterval(updateRAM, 2000); setInterval(updateCPU, 2500); setInterval(updatePing, 4000);
         });
     }
     function tick(now) {
-        if (skipped || opened) return;
         const t = Math.min(1, (now - t0) / dur);
         const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         fill.style.transform = 'scaleX(' + e + ')';
@@ -1667,7 +1612,7 @@ function accSet(h, s, l) {
     try { renderMCPreview(); } catch (e) {}
 }
 const PRESETS = {
-    zakzz: [[355,84,47,'Merah Spider'],[0,78,30,'Merah Tua'],[330,85,55,'Pink Neon'],[0,0,85,'Putih']],
+    zakzz: [[214,10,57,'Abu Baja'],[215,12,35,'Abu Gelap'],[215,70,55,'Biru Lock'],[0,0,85,'Perak']],
     yagami: [[215,14,44,'Slate'],[218,72,52,'Biru'],[220,12,12,'Hitam'],[220,8,66,'Perak']],
     shinigami: [[43,78,52,'Emas'],[50,92,56,'Kuning'],[275,50,45,'Ungu'],[0,0,85,'Tulang']]
 };
@@ -1695,8 +1640,8 @@ function buildPresets() {
 
 // ================= GANTI TEMA =================
 const THEME_MODE = { zakzz: 'dark', yagami: 'light', shinigami: 'dark' };
-const THEME_NAME = { zakzz: 'ZAKZZ', yagami: 'Light Yagami', shinigami: 'Shinigami' };
-const THEME_BAR = { zakzz: '#0a0102', yagami: '#000000', shinigami: '#0a0905' };
+const THEME_NAME = { zakzz: 'Blue Lock', yagami: 'Light Yagami', shinigami: 'Shinigami' };
+const THEME_BAR = { zakzz: '#08090b', yagami: '#000000', shinigami: '#0a0905' };
 function markThemeCards() { document.querySelectorAll('.theme-card').forEach(c => c.classList.toggle('on', c.dataset.theme === window.GTHEME)); }
 function setTheme(t) {
     if (!THEME_MODE[t]) return;
